@@ -1,15 +1,15 @@
 {
- "_fetched_at": 1796279991.147819,
+ "_fetched_at": 1796847536.2829359,
  "_key": "world__10000m_men",
  "data": {
   "championship": "world",
   "event": "10000m_men",
   "rankings_url": "https://worldathletics.org/world-rankings/10000m/men",
-  "fetched": "2026-12-03T06:39:51",
-  "rank_date": "2026-12-01",
+  "fetched": "2026-12-09T20:18:56",
+  "rank_date": "2026-12-08",
   "athletes": [
    {
-    "competitor_id": "147006679",
+    "competitor_id": "147402362",
     "slug": "/athletes/ethiopia/biniam-mehary-15118094",
     "rank": 1,
     "name": "Biniam MEHARY",
@@ -50,10 +50,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006680",
+    "competitor_id": "147402363",
     "slug": "/athletes/sweden/andreas-almgren-14460738",
     "rank": 2,
     "name": "Andreas ALMGREN",
@@ -94,10 +94,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006681",
+    "competitor_id": "147402364",
     "slug": "/athletes/australia/ky-robinson-14865727",
     "rank": 3,
     "name": "Ky ROBINSON",
@@ -138,10 +138,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006682",
+    "competitor_id": "147402365",
     "slug": "/athletes/ethiopia/selemon-barega-14751317",
     "rank": 4,
     "name": "Selemon BAREGA",
@@ -182,10 +182,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006683",
+    "competitor_id": "147402366",
     "slug": "/athletes/kenya/ishmael-rokitto-kipkurui-14935332",
     "rank": 5,
     "name": "Ishmael Rokitto KIPKURUI",
@@ -211,7 +211,7 @@
      {
       "date": "2025-09-14",
       "date_raw": "14 SEP 2025",
-      "competition": "World Athletics Championships, Tokyo 2025, National Stadium, Tokyo",
+      "competition": "World Athletics Championships Tokyo 2025, National Stadium, Tokyo",
       "category": "OW",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
@@ -226,10 +226,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006684",
+    "competitor_id": "147402367",
     "slug": "/athletes/kenya/edwin-kurgat-14401023",
     "rank": 6,
     "name": "Edwin KURGAT",
@@ -270,10 +270,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006685",
+    "competitor_id": "147402368",
     "slug": "/athletes/germany/mohamed-abdilaahi-14753471",
     "rank": 7,
     "name": "Mohamed ABDILAAHI",
@@ -314,12 +314,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006686",
-    "slug": "/athletes/france/jimmy-gressier-14694062",
+    "competitor_id": "147402369",
+    "slug": "/athletes/japan/mebuki-suzuki-14854889",
     "rank": 8,
+    "name": "Mebuki SUZUKI",
+    "dob": "03 JUN 2001",
+    "country": "JPN",
+    "ranking_score": 1219.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 1,
+      "mark": "27:29.79",
+      "result_score": 1179,
+      "placing_score": 42,
+      "performance_score": 1221,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 6,
+      "mark": "27:05.92",
+      "result_score": 1217,
+      "placing_score": 0,
+      "performance_score": 1217,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402370",
+    "slug": "/athletes/france/jimmy-gressier-14694062",
+    "rank": 9,
     "name": "Jimmy GRESSIER",
     "dob": "04 MAY 1997",
     "country": "FRA",
@@ -328,7 +372,7 @@
      {
       "date": "2025-09-14",
       "date_raw": "14 SEP 2025",
-      "competition": "World Athletics Championships, Tokyo 2025, National Stadium, Tokyo",
+      "competition": "World Athletics Championships Tokyo 2025, National Stadium, Tokyo",
       "category": "OW",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
@@ -358,54 +402,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006687",
-    "slug": "/athletes/japan/mebuki-suzuki-14854889",
-    "rank": 9,
-    "name": "Mebuki SUZUKI",
-    "dob": "03 JUN 2001",
-    "country": "JPN",
-    "ranking_score": 1209.0,
-    "performances": [
-     {
-      "date": "2025-11-22",
-      "date_raw": "22 NOV 2025",
-      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 6,
-      "mark": "27:05.92",
-      "result_score": 1217,
-      "placing_score": 0,
-      "performance_score": 1217,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-05-10",
-      "date_raw": "10 MAY 2026",
-      "competition": "13th Kinami Michitaka Memorial Athletics Meet, Yanmar Stadium Nagai, Osaka",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 1,
-      "mark": "27:20.11",
-      "result_score": 1194,
-      "placing_score": 7,
-      "performance_score": 1201,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006688",
+    "competitor_id": "147402371",
     "slug": "/athletes/kenya/emmanuel-moi-maru-14974970",
     "rank": 10,
     "name": "Emmanuel Moi MARU",
@@ -446,10 +446,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006689",
+    "competitor_id": "147402372",
     "slug": "/athletes/kenya/kevin-chepsergon-chesang-15265526",
     "rank": 11,
     "name": "Kevin Chepsergon CHESANG",
@@ -490,10 +490,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006690",
+    "competitor_id": "147402373",
     "slug": "/athletes/kenya/anthony-kibe-14849600",
     "rank": 12,
     "name": "Anthony KIBE",
@@ -534,10 +534,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006691",
+    "competitor_id": "147402374",
     "slug": "/athletes/kenya/samuel-kibathi-14973355",
     "rank": 13,
     "name": "Samuel KIBATHI",
@@ -578,10 +578,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006692",
+    "competitor_id": "147402375",
     "slug": "/athletes/india/gulveer-singh-15023839",
     "rank": 14,
     "name": "Gulveer SINGH",
@@ -622,10 +622,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006693",
+    "competitor_id": "147402376",
     "slug": "/athletes/kenya/kelvin-kiplagat-15042019",
     "rank": 15,
     "name": "Kelvin KIPLAGAT",
@@ -666,10 +666,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006694",
+    "competitor_id": "147402377",
     "slug": "/athletes/switzerland/dominic-lokinyomo-lobalu-14792211",
     "rank": 16,
     "name": "Dominic Lokinyomo LOBALU",
@@ -710,10 +710,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006695",
+    "competitor_id": "147402378",
     "slug": "/athletes/netherlands/mike-foppen-14631296",
     "rank": 17,
     "name": "Mike FOPPEN",
@@ -754,10 +754,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006696",
+    "competitor_id": "147402379",
     "slug": "/athletes/kenya/evans-keitany-kiptum-14477630",
     "rank": 18,
     "name": "Evans Keitany KIPTUM",
@@ -798,10 +798,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006697",
+    "competitor_id": "147402380",
     "slug": "/athletes/great-britain-ni/david-mullarkey-14769889",
     "rank": 19,
     "name": "David MULLARKEY",
@@ -842,10 +842,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006698",
+    "competitor_id": "147402381",
     "slug": "/athletes/ethiopia/berihu-aregawi-14848753",
     "rank": 20,
     "name": "Berihu AREGAWI",
@@ -871,7 +871,7 @@
      {
       "date": "2025-09-14",
       "date_raw": "14 SEP 2025",
-      "competition": "World Athletics Championships, Tokyo 2025, National Stadium, Tokyo",
+      "competition": "World Athletics Championships Tokyo 2025, National Stadium, Tokyo",
       "category": "OW",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
@@ -886,10 +886,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006699",
+    "competitor_id": "147402382",
     "slug": "/athletes/ethiopia/yomif-kejelcha-14594967",
     "rank": 21,
     "name": "Yomif KEJELCHA",
@@ -900,7 +900,7 @@
      {
       "date": "2025-09-14",
       "date_raw": "14 SEP 2025",
-      "competition": "World Athletics Championships, Tokyo 2025, National Stadium, Tokyo",
+      "competition": "World Athletics Championships Tokyo 2025, National Stadium, Tokyo",
       "category": "OW",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
@@ -930,10 +930,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006700",
+    "competitor_id": "147402383",
     "slug": "/athletes/kenya/richard-lodung-15019944",
     "rank": 22,
     "name": "Richard LODUNG",
@@ -974,10 +974,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006701",
+    "competitor_id": "147402384",
     "slug": "/athletes/ethiopia/mezgebu-sime-15024068",
     "rank": 23,
     "name": "Mezgebu SIME",
@@ -1018,10 +1018,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006702",
+    "competitor_id": "147402385",
     "slug": "/athletes/kenya/nicholas-kipkorir-14708978",
     "rank": 24,
     "name": "Nicholas KIPKORIR",
@@ -1062,10 +1062,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006703",
+    "competitor_id": "147402386",
     "slug": "/athletes/great-britain-ni/scott-beattie-14706588",
     "rank": 25,
     "name": "Scott BEATTIE",
@@ -1106,10 +1106,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006704",
+    "competitor_id": "147402387",
     "slug": "/athletes/kenya/elsingi-kipruto-15169283",
     "rank": 26,
     "name": "Elsingi KIPRUTO",
@@ -1150,10 +1150,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006705",
+    "competitor_id": "147402388",
     "slug": "/athletes/ethiopia/hagos-eyob-15141858",
     "rank": 27,
     "name": "Hagos EYOB",
@@ -1194,10 +1194,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006706",
+    "competitor_id": "147402389",
     "slug": "/athletes/kenya/emmanuel-korir-kiplagat-14892214",
     "rank": 28,
     "name": "Emmanuel Korir KIPLAGAT",
@@ -1238,10 +1238,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006707",
+    "competitor_id": "147402390",
     "slug": "/athletes/united-states/conner-mantz-14628442",
     "rank": 29,
     "name": "Conner MANTZ",
@@ -1282,10 +1282,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006708",
+    "competitor_id": "147402391",
     "slug": "/athletes/eritrea/habtom-samuel-14919315",
     "rank": 30,
     "name": "Habtom SAMUEL",
@@ -1326,10 +1326,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006709",
+    "competitor_id": "147402392",
     "slug": "/athletes/kenya/amos-kipkemoi-bett-15045364",
     "rank": 31,
     "name": "Amos Kipkemoi BETT",
@@ -1370,10 +1370,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006710",
+    "competitor_id": "147402393",
     "slug": "/athletes/kenya/kiprono-sitonik-14798187",
     "rank": 32,
     "name": "Kiprono SITONIK",
@@ -1414,10 +1414,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006711",
+    "competitor_id": "147402394",
     "slug": "/athletes/kenya/silas-senchura-15126593",
     "rank": 33,
     "name": "Silas SENCHURA",
@@ -1458,10 +1458,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006712",
+    "competitor_id": "147402395",
     "slug": "/athletes/kenya/dennis-mutuku-15042020",
     "rank": 34,
     "name": "Dennis MUTUKU",
@@ -1502,10 +1502,10 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006713",
+    "competitor_id": "147402396",
     "slug": "/athletes/kenya/amos-kipkemoi-14747336",
     "rank": 35,
     "name": "Amos KIPKEMOI",
@@ -1546,12 +1546,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006714",
-    "slug": "/athletes/kenya/raphael-dapash-15042027",
+    "competitor_id": "147402397",
+    "slug": "/athletes/japan/yuma-nishizawa-14901741",
     "rank": 36,
+    "name": "Yuma NISHIZAWA",
+    "dob": "19 SEP 2000",
+    "country": "JPN",
+    "ranking_score": 1180.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 3,
+      "mark": "27:41.05",
+      "result_score": 1161,
+      "placing_score": 31,
+      "performance_score": 1192,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 18,
+      "mark": "27:36.61",
+      "result_score": 1168,
+      "placing_score": 0,
+      "performance_score": 1168,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402398",
+    "slug": "/athletes/kenya/raphael-dapash-15042027",
+    "rank": 37,
     "name": "Raphael DAPASH",
     "dob": "03 APR 2004",
     "country": "KEN",
@@ -1590,12 +1634,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006715",
+    "competitor_id": "147402399",
+    "slug": "/athletes/japan/naoki-ota-14862257",
+    "rank": 38,
+    "name": "Naoki OTA",
+    "dob": "13 OCT 1999",
+    "country": "JPN",
+    "ranking_score": 1177.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 2,
+      "mark": "27:34.88",
+      "result_score": 1171,
+      "placing_score": 35,
+      "performance_score": 1206,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2026-10-24",
+      "date_raw": "24 OCT 2026",
+      "competition": "252nd Tokai University Long Distance Competition, Tokai University Stadium, Hiratsuka",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 1,
+      "mark": "27:53.22",
+      "result_score": 1142,
+      "placing_score": 7,
+      "performance_score": 1149,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402400",
     "slug": "/athletes/russia/vladimir-nikitin-14442497",
-    "rank": 37,
+    "rank": 39,
     "name": "Vladimir NIKITIN",
     "dob": "05 AUG 1992",
     "country": "RUS",
@@ -1634,12 +1722,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006716",
+    "competitor_id": "147402401",
     "slug": "/athletes/kenya/charles-kiboino-15247725",
-    "rank": 38,
+    "rank": 40,
     "name": "Charles KIBOINO",
     "dob": "21 DEC 2006",
     "country": "KEN",
@@ -1678,12 +1766,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006717",
+    "competitor_id": "147402402",
     "slug": "/athletes/kenya/shadrack-rono-14989936",
-    "rank": 39,
+    "rank": 41,
     "name": "Shadrack RONO",
     "dob": "01 JAN 2002",
     "country": "KEN",
@@ -1722,12 +1810,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006718",
+    "competitor_id": "147402403",
     "slug": "/athletes/kenya/festus-kimorwa-15041993",
-    "rank": 40,
+    "rank": 42,
     "name": "Festus KIMORWA",
     "dob": "07 JUN 2006",
     "country": "KEN",
@@ -1766,12 +1854,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006719",
+    "competitor_id": "147402404",
     "slug": "/athletes/uruguay/santiago-catrofe-14706109",
-    "rank": 41,
+    "rank": 43,
     "name": "Santiago CATROFE",
     "dob": "13 FEB 1999",
     "country": "URU",
@@ -1810,12 +1898,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006720",
+    "competitor_id": "147402405",
     "slug": "/athletes/kenya/brian-kibor-akotir-15182754",
-    "rank": 42,
+    "rank": 44,
     "name": "Brian Kibor AKOTIR",
     "dob": "10 OCT 2001",
     "country": "KEN",
@@ -1854,12 +1942,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006721",
+    "competitor_id": "147402406",
     "slug": "/athletes/uganda/samuel-simba-cherop-15140408",
-    "rank": 43,
+    "rank": 45,
     "name": "Samuel Simba CHEROP",
     "dob": "03 JUL 2006",
     "country": "UGA",
@@ -1898,12 +1986,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006722",
+    "competitor_id": "147402407",
     "slug": "/athletes/france/simon-bedard-14643587",
-    "rank": 44,
+    "rank": 46,
     "name": "Simon BEDARD",
     "dob": "03 JAN 1997",
     "country": "FRA",
@@ -1942,12 +2030,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006723",
+    "competitor_id": "147402408",
     "slug": "/athletes/ethiopia/nibret-kinde-15058748",
-    "rank": 45,
+    "rank": 47,
     "name": "Nibret KINDE",
     "dob": "01 JAN 2006",
     "country": "ETH",
@@ -1986,12 +2074,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006724",
+    "competitor_id": "147402409",
     "slug": "/athletes/kenya/ernest-cheruiyot-15130431",
-    "rank": 46,
+    "rank": 48,
     "name": "Ernest CHERUIYOT",
     "dob": "01 MAY 2005",
     "country": "KEN",
@@ -2030,12 +2118,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006725",
+    "competitor_id": "147402410",
     "slug": "/athletes/kenya/gideon-kipkertich-rono-14858600",
-    "rank": 47,
+    "rank": 49,
     "name": "Gideon Kipkertich RONO",
     "dob": "22 FEB 2003",
     "country": "KEN",
@@ -2074,12 +2162,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006726",
+    "competitor_id": "147402411",
     "slug": "/athletes/kenya/stephen-muthini-14989882",
-    "rank": 48,
+    "rank": 50,
     "name": "Stephen MUTHINI",
     "dob": "20 JUL 2005",
     "country": "KEN",
@@ -2118,12 +2206,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006727",
+    "competitor_id": "147402412",
     "slug": "/athletes/kenya/samwel-chebolei-masai-14798170",
-    "rank": 49,
+    "rank": 51,
     "name": "Samwel Chebolei MASAI",
     "dob": "20 MAR 2001",
     "country": "KEN",
@@ -2162,12 +2250,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006728",
+    "competitor_id": "147402413",
     "slug": "/athletes/kenya/brian-kiptoo-14858602",
-    "rank": 50,
+    "rank": 52,
     "name": "Brian KIPTOO",
     "dob": "15 APR 2000",
     "country": "KEN",
@@ -2206,12 +2294,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006729",
+    "competitor_id": "147402414",
     "slug": "/athletes/japan/hiromichi-nonaka-14963045",
-    "rank": 51,
+    "rank": 53,
     "name": "Hiromichi NONAKA",
     "dob": "16 FEB 2005",
     "country": "JPN",
@@ -2250,12 +2338,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006730",
+    "competitor_id": "147402415",
     "slug": "/athletes/japan/yamato-yoshii-14851972",
-    "rank": 52,
+    "rank": 54,
     "name": "Yamato YOSHII",
     "dob": "14 FEB 2002",
     "country": "JPN",
@@ -2294,12 +2382,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006731",
+    "competitor_id": "147402416",
     "slug": "/athletes/kenya/isaac-kibet-ndiema-14974973",
-    "rank": 53,
+    "rank": 55,
     "name": "Isaac Kibet NDIEMA",
     "dob": "05 FEB 1999",
     "country": "KEN",
@@ -2338,12 +2426,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006732",
+    "competitor_id": "147402417",
     "slug": "/athletes/italy/yemaneberhan-crippa-14513998",
-    "rank": 54,
+    "rank": 56,
     "name": "Yemaneberhan CRIPPA",
     "dob": "15 OCT 1996",
     "country": "ITA",
@@ -2382,12 +2470,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006733",
+    "competitor_id": "147402418",
     "slug": "/athletes/kenya/laban-kiptoo-kosgei-15221550",
-    "rank": 55,
+    "rank": 57,
     "name": "Laban Kiptoo KOSGEI",
     "dob": "09 JUN 2006",
     "country": "KEN",
@@ -2426,12 +2514,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006734",
+    "competitor_id": "147402419",
     "slug": "/athletes/kenya/antipas-kibet-kandie-14808800",
-    "rank": 56,
+    "rank": 58,
     "name": "Antipas Kibet KANDIE",
     "dob": "02 APR 1996",
     "country": "KEN",
@@ -2470,12 +2558,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006735",
+    "competitor_id": "147402420",
     "slug": "/athletes/norway/magnus-tuv-myhre-14910807",
-    "rank": 57,
+    "rank": 59,
     "name": "Magnus Tuv MYHRE",
     "dob": "15 JUN 2000",
     "country": "NOR",
@@ -2514,12 +2602,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006736",
+    "competitor_id": "147402421",
     "slug": "/athletes/kenya/denis-kipngetich-15041989",
-    "rank": 58,
+    "rank": 60,
     "name": "Denis KIPNGETICH",
     "dob": "07 JAN 2003",
     "country": "KEN",
@@ -2558,12 +2646,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006737",
+    "competitor_id": "147402422",
     "slug": "/athletes/uruguay/valentin-soca-14887362",
-    "rank": 59,
+    "rank": 61,
     "name": "Valentin SOCA",
     "dob": "24 JUL 2002",
     "country": "URU",
@@ -2602,12 +2690,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006738",
+    "competitor_id": "147402423",
     "slug": "/athletes/uganda/dan-kibet-14913746",
-    "rank": 60,
+    "rank": 62,
     "name": "Dan KIBET",
     "dob": "10 FEB 2004",
     "country": "UGA",
@@ -2646,12 +2734,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006739",
+    "competitor_id": "147402424",
     "slug": "/athletes/japan/yosihiro-kusuoka-14979888",
-    "rank": 61,
+    "rank": 63,
     "name": "Yosihiro KUSUOKA",
     "dob": "16 APR 2004",
     "country": "JPN",
@@ -2690,12 +2778,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006740",
+    "competitor_id": "147402425",
     "slug": "/athletes/uganda/keneth-kiprop-15041078",
-    "rank": 62,
+    "rank": 64,
     "name": "Keneth KIPROP",
     "dob": "13 MAY 2005",
     "country": "UGA",
@@ -2734,12 +2822,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006741",
+    "competitor_id": "147402426",
+    "slug": "/athletes/japan/yuto-imae-14862962",
+    "rank": 65,
+    "name": "Yuto IMAE",
+    "dob": "26 JAN 1998",
+    "country": "JPN",
+    "ranking_score": 1161.0,
+    "performances": [
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 14,
+      "mark": "27:33.84",
+      "result_score": 1172,
+      "placing_score": 0,
+      "performance_score": 1172,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 8,
+      "mark": "27:57.96",
+      "result_score": 1135,
+      "placing_score": 15,
+      "performance_score": 1150,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402427",
     "slug": "/athletes/kenya/gilbert-kipkosgei-kiprotich-14989875",
-    "rank": 63,
+    "rank": 66,
     "name": "Gilbert Kipkosgei KIPROTICH",
     "dob": "12 MAY 2000",
     "country": "KEN",
@@ -2778,12 +2910,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006742",
+    "competitor_id": "147402428",
     "slug": "/athletes/kenya/kevin-kiprop-soget-15247794",
-    "rank": 64,
+    "rank": 67,
     "name": "Kevin Kiprop SOGET",
     "dob": "02 MAY 2008",
     "country": "KEN",
@@ -2822,12 +2954,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006743",
+    "competitor_id": "147402429",
     "slug": "/athletes/france/baptiste-guyon-14789002",
-    "rank": 65,
+    "rank": 68,
     "name": "Baptiste GUYON",
     "dob": "17 JAN 2001",
     "country": "FRA",
@@ -2866,12 +2998,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006744",
+    "competitor_id": "147402430",
     "slug": "/athletes/uganda/rogers-kibet-14999531",
-    "rank": 66,
+    "rank": 69,
     "name": "Rogers KIBET",
     "dob": "26 MAR 2003",
     "country": "UGA",
@@ -2910,12 +3042,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006745",
+    "competitor_id": "147402431",
     "slug": "/athletes/united-states/ahmed-muhumed-14643341",
-    "rank": 67,
+    "rank": 70,
     "name": "Ahmed MUHUMED",
     "dob": "01 JAN 1998",
     "country": "USA",
@@ -2954,12 +3086,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006746",
+    "competitor_id": "147402432",
     "slug": "/athletes/belgium/simon-debognies-14589434",
-    "rank": 68,
+    "rank": 71,
     "name": "Simon DEBOGNIES",
     "dob": "16 JUL 1996",
     "country": "BEL",
@@ -2998,12 +3130,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006747",
+    "competitor_id": "147402433",
     "slug": "/athletes/kenya/dan-kiplangat-14796112",
-    "rank": 69,
+    "rank": 72,
     "name": "Dan KIPLANGAT",
     "dob": "04 JUN 1996",
     "country": "KEN",
@@ -3042,12 +3174,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006748",
+    "competitor_id": "147402434",
     "slug": "/athletes/kenya/evans-kipkemei-kurui-14939783",
-    "rank": 70,
+    "rank": 73,
     "name": "Evans Kipkemei KURUI",
     "dob": "04 JAN 1997",
     "country": "KEN",
@@ -3086,12 +3218,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006749",
+    "competitor_id": "147402435",
+    "slug": "/athletes/japan/jin-yuasa-14935447",
+    "rank": 74,
+    "name": "Jin YUASA",
+    "dob": "27 AUG 2001",
+    "country": "JPN",
+    "ranking_score": 1155.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 6,
+      "mark": "27:55.27",
+      "result_score": 1139,
+      "placing_score": 21,
+      "performance_score": 1160,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 30,
+      "mark": "27:47.89",
+      "result_score": 1151,
+      "placing_score": 0,
+      "performance_score": 1151,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402436",
     "slug": "/athletes/tanzania/benjamin-fernandi-ratsim-15248963",
-    "rank": 71,
+    "rank": 75,
     "name": "Benjamin Fernandi RATSIM",
     "dob": "15 SEP 2006",
     "country": "TAN",
@@ -3130,12 +3306,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006750",
+    "competitor_id": "147402437",
     "slug": "/athletes/djibouti/hani-idriss-hersi-14786619",
-    "rank": 72,
+    "rank": 76,
     "name": "Hani Idriss HERSI",
     "dob": "15 NOV 1999",
     "country": "DJI",
@@ -3174,12 +3350,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006751",
+    "competitor_id": "147402438",
     "slug": "/athletes/kenya/richard-kimayat-15187547",
-    "rank": 73,
+    "rank": 77,
     "name": "Richard KIMAYAT",
     "dob": "02 JAN 2003",
     "country": "KEN",
@@ -3218,56 +3394,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006752",
-    "slug": "/athletes/japan/yuma-nishizawa-14901741",
-    "rank": 74,
-    "name": "Yuma NISHIZAWA",
-    "dob": "19 SEP 2000",
+    "competitor_id": "147402439",
+    "slug": "/athletes/japan/kazuya-shiojiri-14648834",
+    "rank": 78,
+    "name": "Kazuya SHIOJIRI",
+    "dob": "08 NOV 1996",
     "country": "JPN",
-    "ranking_score": 1154.0,
+    "ranking_score": 1152.0,
     "performances": [
      {
-      "date": "2025-11-22",
-      "date_raw": "22 NOV 2025",
-      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
-      "category": "F",
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
       "indoor": false,
-      "place": 18,
-      "mark": "27:36.61",
-      "result_score": 1168,
-      "placing_score": 0,
-      "performance_score": 1168,
+      "place": 4,
+      "mark": "27:45.04",
+      "result_score": 1155,
+      "placing_score": 27,
+      "performance_score": 1182,
       "month_correction_applied": false
      },
      {
-      "date": "2026-05-10",
-      "date_raw": "10 MAY 2026",
-      "competition": "13th Kinami Michitaka Memorial Athletics Meet, Yanmar Stadium Nagai, Osaka",
+      "date": "2026-10-24",
+      "date_raw": "24 OCT 2026",
+      "competition": "252nd Tokai University Long Distance Competition, Tokai University Stadium, Hiratsuka",
       "category": "F",
       "discipline_code": "10K",
       "discipline": "10,000 Metres",
       "indoor": false,
-      "place": 3,
-      "mark": "27:56.13",
-      "result_score": 1138,
-      "placing_score": 2,
-      "performance_score": 1140,
+      "place": 5,
+      "mark": "28:05.82",
+      "result_score": 1123,
+      "placing_score": 0,
+      "performance_score": 1123,
       "month_correction_applied": false
      }
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006753",
+    "competitor_id": "147402440",
     "slug": "/athletes/france/valentin-gondouin-14900468",
-    "rank": 75,
+    "rank": 79,
     "name": "Valentin GONDOUIN",
     "dob": "04 MAR 1999",
     "country": "FRA",
@@ -3306,12 +3482,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006754",
+    "competitor_id": "147402441",
+    "slug": "/athletes/japan/tamaki-fujimoto-14854878",
+    "rank": 80,
+    "name": "Tamaki FUJIMOTO",
+    "dob": "14 JAN 2001",
+    "country": "JPN",
+    "ranking_score": 1151.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 5,
+      "mark": "27:54.71",
+      "result_score": 1140,
+      "placing_score": 24,
+      "performance_score": 1164,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2025-11-29",
+      "date_raw": "29 NOV 2025",
+      "competition": "19th NITTAIDAI Challenge Games, NITTAIDAI Athletic Stadium, Yokohama",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 12,
+      "mark": "27:56.15",
+      "result_score": 1138,
+      "placing_score": 0,
+      "performance_score": 1138,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402442",
     "slug": "/athletes/kenya/wilson-lemangale-15186252",
-    "rank": 76,
+    "rank": 81,
     "name": "Wilson LEMANGALE",
     "dob": "04 SEP 1998",
     "country": "KEN",
@@ -3350,12 +3570,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006755",
+    "competitor_id": "147402443",
     "slug": "/athletes/japan/takato-suzuki-14754375",
-    "rank": 77,
+    "rank": 82,
     "name": "Takato SUZUKI",
     "dob": "23 JUL 1997",
     "country": "JPN",
@@ -3394,12 +3614,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006756",
+    "competitor_id": "147402444",
     "slug": "/athletes/italy/pasquale-selvarolo-14763495",
-    "rank": 78,
+    "rank": 83,
     "name": "Pasquale SELVAROLO",
     "dob": "28 NOV 1999",
     "country": "ITA",
@@ -3438,56 +3658,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006757",
-    "slug": "/athletes/japan/yuto-imae-14862962",
-    "rank": 79,
-    "name": "Yuto IMAE",
-    "dob": "26 JAN 1998",
-    "country": "JPN",
-    "ranking_score": 1150.0,
-    "performances": [
-     {
-      "date": "2025-11-22",
-      "date_raw": "22 NOV 2025",
-      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 14,
-      "mark": "27:33.84",
-      "result_score": 1172,
-      "placing_score": 0,
-      "performance_score": 1172,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-07-08",
-      "date_raw": "08 JUL 2026",
-      "competition": "HOKUREN Distance Challenge in ABASHIRI, Athletic Track, Abashiri",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 5,
-      "mark": "28:01.84",
-      "result_score": 1129,
-      "placing_score": 0,
-      "performance_score": 1129,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006758",
+    "competitor_id": "147402445",
     "slug": "/athletes/japan/ayumu-kobayashi-14886071",
-    "rank": 80,
+    "rank": 84,
     "name": "Ayumu KOBAYASHI",
     "dob": "15 AUG 1998",
     "country": "JPN",
@@ -3526,12 +3702,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006759",
+    "competitor_id": "147402446",
     "slug": "/athletes/japan/riki-koike-15004091",
-    "rank": 81,
+    "rank": 85,
     "name": "Riki KOIKE",
     "dob": "26 NOV 2004",
     "country": "JPN",
@@ -3570,12 +3746,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006760",
+    "competitor_id": "147402447",
     "slug": "/athletes/lesotho/kamohelo-mofolo-15155359",
-    "rank": 82,
+    "rank": 86,
     "name": "Kamohelo MOFOLO",
     "dob": "01 NOV 2005",
     "country": "LES",
@@ -3614,12 +3790,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006761",
+    "competitor_id": "147402448",
     "slug": "/athletes/france/bastien-augusto-14869306",
-    "rank": 83,
+    "rank": 87,
     "name": "Bastien AUGUSTO",
     "dob": "10 AUG 1999",
     "country": "FRA",
@@ -3658,12 +3834,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006762",
+    "competitor_id": "147402449",
     "slug": "/athletes/kenya/raphael-longisa-14973359",
-    "rank": 84,
+    "rank": 88,
     "name": "Raphael LONGISA",
     "dob": "21 AUG 2003",
     "country": "KEN",
@@ -3702,12 +3878,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006763",
+    "competitor_id": "147402450",
     "slug": "/athletes/kenya/musio-saidamu-14900278",
-    "rank": 85,
+    "rank": 89,
     "name": "Musio SAIDAMU",
     "dob": "12 OCT 2000",
     "country": "KEN",
@@ -3746,12 +3922,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006764",
+    "competitor_id": "147402451",
+    "slug": "/athletes/japan/ryuto-igawa-14854888",
+    "rank": 90,
+    "name": "Ryuto IGAWA",
+    "dob": "05 SEP 2000",
+    "country": "JPN",
+    "ranking_score": 1148.0,
+    "performances": [
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 7,
+      "mark": "27:57.47",
+      "result_score": 1136,
+      "placing_score": 18,
+      "performance_score": 1154,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 38,
+      "mark": "27:52.61",
+      "result_score": 1143,
+      "placing_score": 0,
+      "performance_score": 1143,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402452",
     "slug": "/athletes/kenya/philemon-kiplagat-ruto-14758181",
-    "rank": 86,
+    "rank": 91,
     "name": "Philemon Kiplagat RUTO",
     "dob": "20 SEP 2001",
     "country": "KEN",
@@ -3790,12 +4010,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006765",
+    "competitor_id": "147402453",
     "slug": "/athletes/kenya/michael-kiplangat-temoi-15042016",
-    "rank": 87,
+    "rank": 92,
     "name": "Michael Kiplangat TEMOI",
     "dob": "26 MAR 2005",
     "country": "KEN",
@@ -3834,12 +4054,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006766",
+    "competitor_id": "147402454",
     "slug": "/athletes/norway/awet-nftalem-kibrab-14579463",
-    "rank": 88,
+    "rank": 93,
     "name": "Awet Nftalem KIBRAB",
     "dob": "09 MAY 1995",
     "country": "NOR",
@@ -3878,12 +4098,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006767",
+    "competitor_id": "147402455",
     "slug": "/athletes/kenya/brian-kipyegon-15096291",
-    "rank": 89,
+    "rank": 94,
     "name": "Brian KIPYEGON",
     "dob": "10 OCT 2004",
     "country": "KEN",
@@ -3922,12 +4142,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006768",
+    "competitor_id": "147402456",
     "slug": "/athletes/australia/edward-marks-14817330",
-    "rank": 90,
+    "rank": 95,
     "name": "Edward MARKS",
     "dob": "23 DEC 2001",
     "country": "AUS",
@@ -3966,12 +4186,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006769",
+    "competitor_id": "147402457",
     "slug": "/athletes/uganda/thomas-cheptoyek-15306203",
-    "rank": 91,
+    "rank": 96,
     "name": "Thomas CHEPTOYEK",
     "dob": "04 SEP 2008",
     "country": "UGA",
@@ -4010,12 +4230,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006770",
+    "competitor_id": "147402458",
     "slug": "/athletes/ireland/efrem-gidey-14842722",
-    "rank": 92,
+    "rank": 97,
     "name": "Efrem GIDEY",
     "dob": "03 SEP 2000",
     "country": "IRL",
@@ -4054,12 +4274,12 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006771",
+    "competitor_id": "147402459",
     "slug": "/athletes/united-states/creed-thompson-15064352",
-    "rank": 93,
+    "rank": 98,
     "name": "Creed THOMPSON",
     "dob": "30 DEC 2002",
     "country": "USA",
@@ -4098,12 +4318,56 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    },
    {
-    "competitor_id": "147006772",
+    "competitor_id": "147402460",
+    "slug": "/athletes/japan/ryo-goda-14962756",
+    "rank": 99,
+    "name": "Ryo GODA",
+    "dob": "08 AUG 1999",
+    "country": "JPN",
+    "ranking_score": 1145.0,
+    "performances": [
+     {
+      "date": "2025-11-22",
+      "date_raw": "22 NOV 2025",
+      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
+      "category": "F",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 31,
+      "mark": "27:48.22",
+      "result_score": 1150,
+      "placing_score": 0,
+      "performance_score": 1150,
+      "month_correction_applied": false
+     },
+     {
+      "date": "2026-12-05",
+      "date_raw": "05 DEC 2026",
+      "competition": "110th JAAF Athletics Championships 10,000m, Athletics Stadium, Setagaya, Tokyo",
+      "category": "B",
+      "discipline_code": "10K",
+      "discipline": "10,000 Metres",
+      "indoor": false,
+      "place": 9,
+      "mark": "28:03.19",
+      "result_score": 1127,
+      "placing_score": 13,
+      "performance_score": 1140,
+      "month_correction_applied": false
+     }
+    ],
+    "wr_bonus": 0,
+    "wr_results": [],
+    "rank_date": "2026-12-08"
+   },
+   {
+    "competitor_id": "147402461",
     "slug": "/athletes/japan/kaisei-okada-14967421",
-    "rank": 94,
+    "rank": 100,
     "name": "Kaisei OKADA",
     "dob": "30 AUG 2005",
     "country": "JPN",
@@ -4142,271 +4406,7 @@
     ],
     "wr_bonus": 0,
     "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006773",
-    "slug": "/athletes/uganda/oscar-chelimo-14805793",
-    "rank": 95,
-    "name": "Oscar CHELIMO",
-    "dob": "12 DEC 2001",
-    "country": "UGA",
-    "ranking_score": 1144.0,
-    "performances": [
-     {
-      "date": "2026-05-31",
-      "date_raw": "31 MAY 2026",
-      "competition": "Great Manchester Run, Manchester",
-      "category": "C",
-      "discipline_code": "10RR",
-      "discipline": "10 Kilometres Road",
-      "indoor": false,
-      "place": 3,
-      "mark": "27:42",
-      "result_score": 1160,
-      "placing_score": 2,
-      "performance_score": 1162,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-07-28",
-      "date_raw": "28 JUL 2026",
-      "competition": "XXIII Commonwealth Games, Scotstoun Stadium, Glasgow",
-      "category": "A",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 12,
-      "mark": "28:10.49",
-      "result_score": 1116,
-      "placing_score": 11,
-      "performance_score": 1127,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006774",
-    "slug": "/athletes/kenya/evans-kurui-15188787",
-    "rank": 96,
-    "name": "Evans KURUI",
-    "dob": "",
-    "country": "KEN",
-    "ranking_score": 1144.0,
-    "performances": [
-     {
-      "date": "2026-04-03",
-      "date_raw": "03 APR 2026",
-      "competition": "Stanford Invitational, Cobb Track and Angell Field, Palo Alto, CA",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 3,
-      "mark": "27:48.06",
-      "result_score": 1150,
-      "placing_score": 2,
-      "performance_score": 1152,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-06-10",
-      "date_raw": "10 JUN 2026",
-      "competition": "NCAA Division I Outdoor Track and Field Championships, Hayward Field, Eugene, OR",
-      "category": "B",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 6,
-      "mark": "28:10.73",
-      "result_score": 1115,
-      "placing_score": 21,
-      "performance_score": 1136,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006775",
-    "slug": "/athletes/kenya/james-mwanzia-mutuku-14894335",
-    "rank": 97,
-    "name": "James Mwanzia MUTUKU",
-    "dob": "20 DEC 2002",
-    "country": "KEN",
-    "ranking_score": 1144.0,
-    "performances": [
-     {
-      "date": "2026-10-03",
-      "date_raw": "03 OCT 2026",
-      "competition": "27th Central Japan Corporate Athletics Championships, Hoshigadai Stadium, Tajimi",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 2,
-      "mark": "27:49.86",
-      "result_score": 1147,
-      "placing_score": 4,
-      "performance_score": 1151,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-05-30",
-      "date_raw": "30 MAY 2026",
-      "competition": "22nd Nittaidai Challenge Games, NITTAIDAI Athletic Stadium, Yokohama",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 4,
-      "mark": "27:56.51",
-      "result_score": 1137,
-      "placing_score": 0,
-      "performance_score": 1137,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006776",
-    "slug": "/athletes/spain/abdessamad-oukhelfen-14708418",
-    "rank": 98,
-    "name": "Abdessamad OUKHELFEN",
-    "dob": "18 DEC 1998",
-    "country": "ESP",
-    "ranking_score": 1143.0,
-    "performances": [
-     {
-      "date": "2026-02-15",
-      "date_raw": "15 FEB 2026",
-      "competition": "Spanish 10 km Road Running Championships, Ibiza",
-      "category": "B",
-      "discipline_code": "10RR",
-      "discipline": "10 Kilometres Road",
-      "indoor": false,
-      "place": 1,
-      "mark": "27:52",
-      "result_score": 1144,
-      "placing_score": 14,
-      "performance_score": 1158,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-08-15",
-      "date_raw": "15 AUG 2026",
-      "competition": "European Athletics Championships, Alexander Stadium, Birmingham",
-      "category": "GL",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 7,
-      "mark": "28:21.89",
-      "result_score": 1098,
-      "placing_score": 31,
-      "performance_score": 1129,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006777",
-    "slug": "/athletes/japan/hayate-homma-14910813",
-    "rank": 99,
-    "name": "Hayate HOMMA",
-    "dob": "15 SEP 2004",
-    "country": "JPN",
-    "ranking_score": 1143.0,
-    "performances": [
-     {
-      "date": "2025-11-22",
-      "date_raw": "22 NOV 2025",
-      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 28,
-      "mark": "27:45.05",
-      "result_score": 1155,
-      "placing_score": 0,
-      "performance_score": 1155,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-11-22",
-      "date_raw": "22 NOV 2026",
-      "competition": "MARCH Universities Championship, Machida GION Stadium, Tokyo",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 3,
-      "mark": "28:01.04",
-      "result_score": 1130,
-      "placing_score": 2,
-      "performance_score": 1132,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
-   },
-   {
-    "competitor_id": "147006778",
-    "slug": "/athletes/japan/hironori-kishimoto-14860383",
-    "rank": 100,
-    "name": "Hironori KISHIMOTO",
-    "dob": "07 OCT 2000",
-    "country": "JPN",
-    "ranking_score": 1143.0,
-    "performances": [
-     {
-      "date": "2025-11-22",
-      "date_raw": "22 NOV 2025",
-      "competition": "Hachioji Long Distance, Kamiyugi Park Athletic Stadium, Hachioji",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 36,
-      "mark": "27:52.29",
-      "result_score": 1144,
-      "placing_score": 0,
-      "performance_score": 1144,
-      "month_correction_applied": false
-     },
-     {
-      "date": "2026-07-05",
-      "date_raw": "05 JUL 2026",
-      "competition": "74th Japan Corporate Teams Athletics Championships 10000m, Aoba Park Athletic Field, Chitose",
-      "category": "F",
-      "discipline_code": "10K",
-      "discipline": "10,000 Metres",
-      "indoor": false,
-      "place": 8,
-      "mark": "27:53.62",
-      "result_score": 1142,
-      "placing_score": 0,
-      "performance_score": 1142,
-      "month_correction_applied": false
-     }
-    ],
-    "wr_bonus": 0,
-    "wr_results": [],
-    "rank_date": "2026-12-01"
+    "rank_date": "2026-12-08"
    }
   ]
  }
