@@ -40,13 +40,21 @@ const table = (ctx, relPath) => {
   return t;
 };
 
-// Case-insensitive match on athlete name (full or partial) — fetch.find_athlete.
-export function findAthlete(data, name) {
+// Case-insensitive match on athlete name — fetch.find_athlete: the exact name, else a
+// partial that fits exactly one athlete; several fits throw (naming them). exactOnly skips
+// partial matching (an unranked athlete's profile was supplied).
+export function findAthlete(data, name, { exactOnly = false } = {}) {
   const needle = name.trim().toLowerCase();
   const exact = data.athletes.filter((a) => a.name.toLowerCase() === needle);
   if (exact.length) return exact[0];
+  if (exactOnly || !needle) return null;
   const partial = data.athletes.filter((a) => a.name.toLowerCase().includes(needle));
-  return partial.length === 1 ? partial[0] : partial.length ? partial[0] : null;
+  if (partial.length > 1) {
+    const names = partial.slice(0, 5).map((a) => a.name).join(", ") + (partial.length > 5 ? ", ..." : "");
+    throw new Error(`'${name.trim()}' matches ${partial.length} athletes in this list `
+      + `(${names}). Use the full name.`);
+  }
+  return partial.length ? partial[0] : null;
 }
 
 // Which discipline is the hypothetical in? Main by default, or one of the alt_events.
@@ -125,7 +133,7 @@ export function whatIf(ctx, {
   };
 
   const data = ctx.getList(championship, event);
-  let ath = findAthlete(data, athlete);
+  let ath = findAthlete(data, athlete, { exactOnly: !!profileInfo });
   if (ath === null) {
     if (!profileInfo) {
       const n = data.athletes.length;

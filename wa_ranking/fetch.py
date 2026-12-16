@@ -242,11 +242,21 @@ def _rankings_via_graphql(ev: dict, champ: dict) -> list[dict]:
     } for r in (data.get("rankings") or [])]
 
 
-def find_athlete(data: dict, name: str) -> dict | None:
-    """Case-insensitive match on athlete name (full or partial)."""
+def find_athlete(data: dict, name: str, *, exact_only: bool = False) -> dict | None:
+    """Case-insensitive match on athlete name: the exact name, else a partial that fits
+    exactly one athlete. A partial that fits several raises ValueError (naming them) rather
+    than silently picking the first. `exact_only` skips partial matching — used when an
+    unranked athlete's profile is supplied, so 'Emmanuel Korir' can't land on 'Emmanuel
+    Korir KIPLAGAT'."""
     needle = name.strip().lower()
     exact = [a for a in data["athletes"] if a["name"].lower() == needle]
     if exact:
         return exact[0]
+    if exact_only or not needle:
+        return None
     partial = [a for a in data["athletes"] if needle in a["name"].lower()]
-    return partial[0] if len(partial) == 1 else (partial[0] if partial else None)
+    if len(partial) > 1:
+        names = ", ".join(a["name"] for a in partial[:5]) + (", ..." if len(partial) > 5 else "")
+        raise ValueError(f"'{name.strip()}' matches {len(partial)} athletes in this list "
+                         f"({names}). Use the full name.")
+    return partial[0] if partial else None

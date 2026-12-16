@@ -70,7 +70,8 @@ export async function runWhatIf(body) {
   const asOf = body.as_of || todayISO();
 
   let profileInfo = null;
-  if (body.profile && findAthlete(ctx.getList(body.championship, body.event), body.athlete) === null) {
+  if (body.profile && findAthlete(ctx.getList(body.championship, body.event), body.athlete,
+                                  { exactOnly: true }) === null) {
     const windowMonths = ctx.events[body.event].window_months;
     profileInfo = await fetchProfile(ctx, body.profile, body.event, asOf, windowMonths,
                                      { country: body.profile_country ?? null });

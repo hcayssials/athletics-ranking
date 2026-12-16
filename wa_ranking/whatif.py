@@ -117,7 +117,7 @@ def what_if(event: str, athlete: str, new_time: str | float,
            "main_event_codes": main_codes, "main_event_min": main_min}
 
     data = fetch.fetch_championship(championship, event, force=force_refresh)
-    ath = fetch.find_athlete(data, athlete)
+    ath = fetch.find_athlete(data, athlete, exact_only=bool(profile))
     profile_info = None
     if ath is None:
         if not profile:

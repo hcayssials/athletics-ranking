@@ -1,3 +1,4 @@
+import pytest
 """Data-layer parsing + the steeplechase GraphQL fallback (no network; fixtures/stubs)."""
 import json
 
@@ -142,3 +143,25 @@ def test_fetch_championship_carries_wr_bonus_onto_athletes(monkeypatch, tmp_path
         "wr_results": [{"discipline_code": "MILE"}]})
     a = fetch.fetch_championship("world", "1500m_men", force=True)["athletes"][0]
     assert a["wr_bonus"] == 10 and a["wr_results"] == [{"discipline_code": "MILE"}]
+
+
+_LIST = {"athletes": [{"name": "Beatrice CHEBET"}, {"name": "Miriam CHEBET"},
+                      {"name": "Emmanuel Korir KIPLAGAT"}, {"name": "Jessica HULL"}]}
+
+
+def test_find_athlete_exact_then_unique_partial():
+    assert fetch.find_athlete(_LIST, "jessica hull")["name"] == "Jessica HULL"
+    assert fetch.find_athlete(_LIST, "hull")["name"] == "Jessica HULL"
+    assert fetch.find_athlete(_LIST, "nobody") is None
+
+
+def test_find_athlete_refuses_an_ambiguous_partial():
+    # Used to return the first match (Beatrice) without a word.
+    with pytest.raises(ValueError, match=r"matches 2 athletes .*Beatrice CHEBET, Miriam CHEBET"):
+        fetch.find_athlete(_LIST, "chebet")
+
+
+def test_find_athlete_exact_only_ignores_partials():
+    # With a profile supplied, 'Emmanuel Korir' must not land on Emmanuel Korir KIPLAGAT.
+    assert fetch.find_athlete(_LIST, "Emmanuel Korir", exact_only=True) is None
+    assert fetch.find_athlete(_LIST, "Emmanuel Korir")["name"] == "Emmanuel Korir KIPLAGAT"

@@ -41,6 +41,18 @@ for (const bad of ["3:3150", "1:89.00", "3:29.50abc", "3:30.0105", "nan", "1_0",
   eq(threw, true, `engine rejects ${bad}`);
 }
 
+// --- findAthlete: unique partials only; ambiguous partials throw; exactOnly for profiles ---
+{
+  const list = { athletes: [{ name: "Beatrice CHEBET" }, { name: "Miriam CHEBET" },
+                            { name: "Emmanuel Korir KIPLAGAT" }, { name: "Jessica HULL" }] };
+  eq(findAthlete(list, "hull").name, "Jessica HULL", "findAthlete unique partial");
+  let msg = null;
+  try { findAthlete(list, "chebet"); } catch (e) { msg = e.message; }
+  eq(msg, "'chebet' matches 2 athletes in this list (Beatrice CHEBET, Miriam CHEBET). Use the full name.",
+     "findAthlete ambiguous partial throws");
+  eq(findAthlete(list, "Emmanuel Korir", { exactOnly: true }), null, "findAthlete exactOnly");
+}
+
 // --- parseQuery ---
 eq(parseQuery("What if Wightman wins a Diamond League final in 3:27.8?", "1500m_men"),
    { athlete: "What if Wightman wins a Diamond League final in 3:27.8?", place: 1, category: "DF", time: "3:27.80" }, "pq wightman");
