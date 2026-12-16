@@ -38,7 +38,7 @@ There is **no JS test runner** (vitest/jest) — JS tests run via `node`.
 `.github/workflows/deploy-pages.yml` does everything: weekly cron (Wed 06:00 UTC; WA updates
 ~Tuesdays) re-scrapes `data/cache_seed/` and commits it; every push to `main` (and the cron)
 then rebuilds the bundle, runs pytest + **the parity gate** (`parity.test.mjs` must reproduce
-every Python-generated golden vector exactly — 432 at the last count), builds the site, and
+every Python-generated golden vector exactly — 592 at the last count, incl. malformed times and synthetic unranked profiles), builds the site, and
 publishes `web/dist` to Pages. A red gate blocks the deploy — that's the point; fix the engine mismatch, don't skip it.
 `web/dist/`, `web/public/data/` and `data/cache/*.json` are gitignored. `~/.local/bin` (gh,
 node) is NOT on PATH — prefix shell commands with `export PATH="$HOME/.local/bin:$PATH"`. If
