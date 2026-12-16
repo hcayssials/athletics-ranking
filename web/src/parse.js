@@ -6,7 +6,8 @@ export const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").to
 // Find a race time (m:ss, m:ss.xx or m:ss,xx) inside free text, e.g. "if Kerr ran 3:29.5".
 // Bounded on both sides, so "3:3150" or "3:31:50" is not read as a shorter time.
 export function parseTime(t) {
-  const m = String(t).match(/(?<![\d:.,])(\d{1,2}):([0-5]\d)(?:[.,](\d{1,2}))?(?![\d:]|[.,]\d)/);
+  // (No lookbehind: older Safari can't parse it, which would break the whole bundle.)
+  const m = String(t).match(/(?:^|[^\d:.,])(\d{1,2}):([0-5]\d)(?:[.,](\d{1,2}))?(?![\d:]|[.,]\d)/);
   if (!m) return null;
   return +m[1] * 60 + +m[2] + (m[3] ? +("0." + m[3]) : 0);
 }
