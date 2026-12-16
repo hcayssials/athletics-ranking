@@ -144,3 +144,22 @@ def test_standard_achievers_are_not_capped_by_the_quota():
     field = qualifying_field(RANKED, quota=3, max_per_country=None, standard_achievers=achievers)
     assert field["standard_places"] == 4 and field["ranking_places"] == 0
     assert field["cutoff_score"] is None
+
+
+def test_build_ranked_places_the_override_by_tie_break():
+    # Two athletes on 1177; the what-if athlete lands on 1177 too. WA's tie-break (best
+    # performance) puts him between them, and so inside a quota that ends at 2 places.
+    from wa_ranking.qualify import build_ranked, qualifying_field
+    athletes = [{"name": "A", "country": "X", "ranking_score": 1177,
+                 "performances": [{"performance_score": 1230}]},
+                {"name": "B", "country": "Y", "ranking_score": 1177,
+                 "performances": [{"performance_score": 1213}]},
+                {"name": "ME", "country": "Z", "ranking_score": 1100, "performances": []}]
+    ranked = build_ranked(athletes, override_name="ME", override_score=1177,
+                          override_tiebreak=[1218])
+    assert [r["name"] for r in ranked] == ["A", "ME", "B"]
+    field = qualifying_field(ranked, 2, max_per_country=None)
+    assert [s["name"] for s in field["slots"]] == ["A", "ME"]
+    # Without tie-break data the old behaviour stands: stable order, behind both.
+    assert [r["name"] for r in build_ranked(athletes, override_name="ME",
+                                            override_score=1177)] == ["A", "B", "ME"]

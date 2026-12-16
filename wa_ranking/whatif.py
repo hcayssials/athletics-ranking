@@ -13,9 +13,16 @@ from .config import (championship_event_config, load_championship, load_event,
                      load_placing_scores)
 from .profile import fetch_profile
 from .qualify import athlete_status, build_ranked, qualifying_field
-from .ranking import insert_and_recompute, ranking_score, rank_position, resolve_window, select_counting
+from .ranking import (insert_and_recompute, ranking_score, rank_position, resolve_window,
+                      select_counting, tiebreak_key)
 from .scoring import (format_seconds, parse_time, placing_score, result_score, score_performance,
                       time_for_result_score)
+
+# The solver aims one point above the last ranking qualifier: on an equal score WA's
+# tie-break (best single performance) decides, so the cutoff score itself is not enough.
+def _cutoff_target(cutoff: float) -> tuple[str, float]:
+    return ("beat the qualifying cutoff", cutoff + 1)
+
 
 # Entry-standard marks only count in World Rankings Category C competitions and above.
 _STANDARD_CATEGORIES = ("OW", "DF", "GW", "GL", "A", "B", "C")
@@ -226,9 +233,13 @@ def what_if(event: str, athlete: str, new_time: str | float,
                     f"your {main_label} results ({main_min} of {best_n} must be the {main_label})."
                 )
 
-    # New rank: hold all other athletes at their current (official) ranking scores.
+    # New rank: hold all other athletes at their current (official) ranking scores; an equal
+    # score is split by WA's tie-break (best performance score, then the next...).
     others = [a["ranking_score"] for a in data["athletes"] if a is not ath]
-    new_rank = rank_position(others, new_score)
+    others_tb = [tiebreak_key(a.get("performances") or [])
+                 for a in data["athletes"] if a is not ath]
+    new_tb = tiebreak_key(recompute["new_counting"])
+    new_rank = rank_position(others, new_score, tiebreaks=others_tb, new_tiebreak=new_tb)
     old_rank = ath.get("rank")
 
     # Optional championship qualification: wildcard byes + entry-standard achievers +
@@ -266,7 +277,8 @@ def what_if(event: str, athlete: str, new_time: str | float,
                               if es and es["meets"] and not already_achieved else [])
 
         ranked_old = build_ranked(athletes)
-        ranked_new = build_ranked(athletes, override_name=ath["name"], override_score=new_score)
+        ranked_new = build_ranked(athletes, override_name=ath["name"], override_score=new_score,
+                                  override_tiebreak=new_tb)
         field_old = qualifying_field(ranked_old, quota, max_per_country=max_pc,
                                      defending_champion=champion, auto_invites=invites,
                                      standard_achievers=std_list)
@@ -277,6 +289,15 @@ def what_if(event: str, athlete: str, new_time: str | float,
         status_new, slot_new = athlete_status(field_new, ath["name"])
 
         cutoff = field_new["cutoff_score"]
+        # Above the cutoff = ahead of (or being) the last ranking qualifier in the tie-broken
+        # order. On an equal score that depends on the tie-break, not on the score alone.
+        order = [r["name"].upper() for r in ranked_new]
+        last_in = next((s["name"].upper() for s in reversed(field_new["slots"])
+                        if s["reason"] == "ranking"), None)
+        above_cutoff = (new_score is not None and cutoff is not None and
+                        (new_score > cutoff or
+                         (new_score == cutoff and last_in in order and
+                          order.index(ath["name"].upper()) <= order.index(last_in))))
         country_ahead = sum(1 for a in data["athletes"]
                             if a is not ath and a.get("country") == ath.get("country")
                             and (a.get("ranking_score") or 0) > (new_score or 0))
@@ -301,7 +322,10 @@ def what_if(event: str, athlete: str, new_time: str | float,
             "route_new": _route(status_new, slot_new, is_invited),
             "qualification_source": qual_cfg.get("qualification_source", "config"),
             "cutoff_score": cutoff,
-            "above_cutoff": (new_score is not None and cutoff is not None and new_score >= cutoff),
+            "above_cutoff": above_cutoff,
+            # Level on points with the last ranking qualifier but behind on the tie-break.
+            "tied_at_cutoff": (new_score is not None and new_score == cutoff
+                               and not above_cutoff),
             "status_old": status_old,
             "status_new": status_new,
             "qual_position_old": (slot_old or {}).get("position"),
@@ -319,7 +343,7 @@ def what_if(event: str, athlete: str, new_time: str | float,
         top = max((s for s in others if s is not None), default=None)
         targets = []
         if qualification and qualification.get("cutoff_score") is not None:
-            targets.append(("reach the qualifying cutoff", qualification["cutoff_score"]))
+            targets.append(_cutoff_target(qualification["cutoff_score"]))
         if top is not None:
             targets.append(("reach #1", top + 1))
         rows = _targets_required(event, recompute["old_counting"], best_n,
@@ -336,8 +360,9 @@ def what_if(event: str, athlete: str, new_time: str | float,
         old_counting = recompute["old_counting"]
         new_counting = recompute["new_counting"]
         list_scores = [a["ranking_score"] for a in data["athletes"] if a.get("ranking_score")]
-        target = (qualification["cutoff_score"] if qualification else
-                  (min(list_scores) if list_scores else None))
+        cut = qualification["cutoff_score"] if qualification else None
+        target = (cut + 1 if cut is not None else None) if qualification else \
+            (min(list_scores) if list_scores else None)
         mains_old = sum(1 for p in old_counting if p.get("discipline_code") in set(main_codes))
         mains_new = sum(1 for p in new_counting if p.get("discipline_code") in set(main_codes))
         # The solver assumes one main-event race: it only has an answer if that race would
@@ -356,7 +381,8 @@ def what_if(event: str, athlete: str, new_time: str | float,
             "main_event_short": max(0, main_min - mains_new),   # main-event results missing
             "valid_with_new": new_score is not None,
             "target_score": target,
-            "target_label": ("qualifying cutoff" if qualification else "lowest ranked on list"),
+            "target_label": ("one point above the qualifying cutoff" if qualification
+                             else "lowest ranked on list"),
             "required_time": req[0],
             "required_result_score": req[1],
             "incomplete_window": profile_info.get("incomplete_window", False),
@@ -586,7 +612,7 @@ def required_targets(event: str, athlete: str, *, championship: str = "road_to_b
 
     targets = []
     if cutoff is not None:
-        targets.append(("reach the qualifying cutoff", cutoff))
+        targets.append(_cutoff_target(cutoff))
     if top is not None:
         targets.append(("reach #1", top + 1))
     rows = _targets_required(event, old_counting, best_n, placing, ath.get("ranking_score"), targets,
@@ -693,7 +719,7 @@ def _format_profile_result(r: dict, ps: dict) -> list[str]:
         lines.append(f"  Would rank      : ~#{r['new_rank']} by score (raw position, before the "
                      "3-per-country cap; see QUALIFICATION for the cap-adjusted picture)")
     if ps["required_time"]:
-        lines.append(f"  To reach the {ps['target_label']} ({ps['target_score']}), the race "
+        lines.append(f"  To get to {ps['target_score']} ({ps['target_label']}), the race "
                      f"would need ~{ps['required_time']} (before placing points)")
     if ps.get("incomplete_window"):
         lines.append("  ! Only the latest season's results were retrieved (no API key); a "

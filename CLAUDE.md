@@ -126,6 +126,12 @@ times in an event. Dashboard: `https://<code>.goatcounter.com`. count.js ignores
   silently default the list to empty anywhere else.
 - Reverse solver rows carry `kind` ("standard" = the exact time, no `~`; "score" = solved
   from ranking scores). `TargetRows` renders both.
+- **WA's ranking rules, as modelled** (worldathletics.org/world-ranking-rules/basics, 2.7 and
+  "Tie break"): no ranking score at all without `best_n` results, `main_event_min` of them in
+  the main event (`ranking.is_valid_set`; similar events fill at most the other slots); equal
+  scores are split by best performance score, then the next (`ranking.outranks`), which
+  `build_ranked` / `rank_position` apply to the what-if athlete. The solver's cutoff target is
+  cutoff + 1 because an equal score depends on that tie-break.
 - The rolling world list is *not* WA's qualification-period ranking: WA's Road-to feed only
   counts results since 23 Aug 2026, so early in the window its "In World Rankings quota" list
   is short. The engine's `qualification_window=True` (fixed window) exists for that; the UI

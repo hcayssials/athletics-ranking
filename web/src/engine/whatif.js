@@ -7,7 +7,7 @@
 //        getList(championship, event) -> full ranking data }
 
 import { parseTime, placingScore, pyRound, resultScore, scorePerformance, timeForResultScore } from "./scoring.js";
-import { insertAndRecompute, rankingScore, rankPosition, resolveWindow, selectCounting } from "./ranking.js";
+import { insertAndRecompute, rankingScore, rankPosition, resolveWindow, selectCounting, tiebreakKey } from "./ranking.js";
 import { athleteStatus, buildRanked, qualifyingField } from "./qualify.js";
 
 export const todayISO = () => {
@@ -30,6 +30,10 @@ function loadChampionship(ctx, championship) {
 }
 
 const champEventConfig = (champ, event) => (champ.events || {})[event] || {};
+
+// The solver aims one point above the last ranking qualifier: on an equal score WA's
+// tie-break decides, so the cutoff score itself is not enough. (whatif._cutoff_target)
+const cutoffTarget = (cutoff) => ["beat the qualifying cutoff", cutoff + 1];
 
 // Entry-standard marks only count in World Rankings Category C competitions and above.
 const STANDARD_CATEGORIES = new Set(["OW", "DF", "GW", "GL", "A", "B", "C"]);
@@ -239,8 +243,11 @@ export function whatIf(ctx, {
   }
 
   // New rank: hold all other athletes at their current (official) ranking scores.
+  // Equal scores are split by WA's tie-break (best performance score, then the next...).
   const others = data.athletes.filter((a) => a !== ath).map((a) => a.ranking_score);
-  const newRank = rankPosition(others, newScore);
+  const othersTb = data.athletes.filter((a) => a !== ath).map((a) => tiebreakKey(a.performances || []));
+  const newTb = tiebreakKey(recompute.new_counting);
+  const newRank = rankPosition(others, newScore, { tiebreaks: othersTb, newTiebreak: newTb });
   const oldRank = ath.rank ?? null;
 
   // Optional championship qualification: wildcard byes + entry-standard achievers + country
@@ -277,7 +284,8 @@ export function whatIf(ctx, {
         : []);
 
     const rankedOld = buildRanked(athletes);
-    const rankedNew = buildRanked(athletes, { overrideName: ath.name, overrideScore: newScore });
+    const rankedNew = buildRanked(athletes, { overrideName: ath.name, overrideScore: newScore,
+                                              overrideTiebreak: newTb });
     const qopts = { maxPerCountry: maxPc, defendingChampion: champion, autoInvites: invites };
     const fieldOld = qualifyingField(rankedOld, quota, { ...qopts, standardAchievers: stdList });
     const fieldNew = qualifyingField(rankedNew, quota, { ...qopts, standardAchievers: stdNew });
@@ -285,6 +293,13 @@ export function whatIf(ctx, {
     const [statusNew, slotNew] = athleteStatus(fieldNew, ath.name);
 
     const cutoff = fieldNew.cutoff_score;
+    // Above the cutoff = ahead of (or being) the last ranking qualifier in tie-broken order.
+    const order = rankedNew.map((r) => r.name.toUpperCase());
+    const rankingSlots = fieldNew.slots.filter((s) => s.reason === "ranking");
+    const lastIn = rankingSlots.length ? rankingSlots[rankingSlots.length - 1].name.toUpperCase() : null;
+    const aboveCutoff = newScore !== null && cutoff !== null
+      && (newScore > cutoff || (newScore === cutoff && lastIn !== null && order.includes(lastIn)
+          && order.indexOf(ath.name.toUpperCase()) <= order.indexOf(lastIn)));
     const countryAhead = data.athletes.filter((a) =>
       a !== ath && a.country === ath.country && (a.ranking_score || 0) > (newScore || 0)).length;
     qualification = {
@@ -308,7 +323,8 @@ export function whatIf(ctx, {
       route_new: route(statusNew, slotNew, isInvited),
       qualification_source: champEvent.qualification_source ?? "config",
       cutoff_score: cutoff,
-      above_cutoff: newScore !== null && cutoff !== null && newScore >= cutoff,
+      above_cutoff: aboveCutoff,
+      tied_at_cutoff: newScore !== null && newScore === cutoff && !aboveCutoff,
       status_old: statusOld,
       status_new: statusNew,
       qual_position_old: (slotOld || {}).position ?? null,
@@ -327,7 +343,7 @@ export function whatIf(ctx, {
     const top = present.length ? Math.max(...present) : null;
     const targets = [];
     if (qualification && qualification.cutoff_score !== null) {
-      targets.push(["reach the qualifying cutoff", qualification.cutoff_score]);
+      targets.push(cutoffTarget(qualification.cutoff_score));
     }
     if (top !== null) targets.push(["reach #1", top + 1]);
     const rows = targetsRequired(ctx, ev, recompute.old_counting, bestN,
@@ -346,7 +362,8 @@ export function whatIf(ctx, {
     const oldCounting = recompute.old_counting;
     const newCounting = recompute.new_counting;
     const listScores = data.athletes.map((a) => a.ranking_score).filter((s) => s);
-    const target = qualification ? qualification.cutoff_score
+    const cut = qualification ? qualification.cutoff_score : null;
+    const target = qualification ? (cut !== null ? cut + 1 : null)
       : listScores.length ? Math.min(...listScores) : null;
     const codes = new Set(mainCodes);
     const mainsOld = oldCounting.filter((p) => codes.has(p.discipline_code)).length;
@@ -367,7 +384,7 @@ export function whatIf(ctx, {
       main_event_short: Math.max(0, mainMin - mainsNew),
       valid_with_new: newScore !== null,
       target_score: target,
-      target_label: qualification ? "qualifying cutoff" : "lowest ranked on list",
+      target_label: qualification ? "one point above the qualifying cutoff" : "lowest ranked on list",
       required_time: req[0],
       required_result_score: req[1],
       incomplete_window: profileInfo.incomplete_window ?? false,
@@ -580,7 +597,7 @@ export function requiredTargets(ctx, event, athlete, {
   }
 
   const targets = [];
-  if (cutoff !== null) targets.push(["reach the qualifying cutoff", cutoff]);
+  if (cutoff !== null) targets.push(cutoffTarget(cutoff));
   if (top !== null) targets.push(["reach #1", top + 1]);
   const rows = targetsRequired(ctx, ev, oldCounting, bestN, placing,
                                ath.ranking_score ?? null, targets, ath.wr_bonus || 0);

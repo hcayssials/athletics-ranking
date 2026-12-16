@@ -83,7 +83,10 @@ Body (only `event`, `athlete`, `time` required):
   **above the cutoff & auto-confirmed** (`above_cutoff && status_new=="qualified"`), **above the
   cutoff but held off** (`above_cutoff && country_ahead>0` ⇒ "eligible on score; N higher-ranked
   compatriots for {max_per_country} places — the federation's call"), or **below the cutoff**.
-  `is_defending_champion` ⇒ "qualifies by bye."
+  `is_defending_champion` ⇒ "qualifies by bye." Equal scores follow WA's tie-break (best
+  performance score, then the next): `above_cutoff` means ahead of the last ranking qualifier
+  in that order, and `tied_at_cutoff` flags an equal score that loses the tie-break. The
+  reverse solver's cutoff row ("beat the qualifying cutoff") targets cutoff + 1.
 - `profile_summary` (present only for unranked, via `profile`): `{ranked, best_rank,
   counting_now, counting_with_new, short_of_full_set, main_event_short, valid_with_new,
   required_time, target_label, target_score, incomplete_window}` — render the "currently

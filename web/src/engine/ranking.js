@@ -123,8 +123,33 @@ export function insertAndRecompute(perfs, newPerf, bestN, sel = {}, bonus = 0) {
   };
 }
 
-// 1-based position among allScores (ties: highest position).
-export function rankPosition(allScores, newScore) {
+// Performance scores, best first — WA's tie-break order for equal Ranking Scores.
+export function tiebreakKey(perfs) {
+  return perfs.map(score).sort((a, b) => b - a);
+}
+
+// Is A strictly ahead of B? Equal Ranking Scores are split by the best Performance Score,
+// then the second best, ...; a full tie shares the position. (ranking.outranks)
+export function outranks(scoreA, tbA, scoreB, tbB) {
+  if (scoreA === null || scoreA === undefined) return false;
+  if (scoreB === null || scoreB === undefined) return true;
+  if (scoreA !== scoreB) return scoreA > scoreB;
+  const n = Math.min(tbA.length, tbB.length);
+  for (let i = 0; i < n; i++) if (tbA[i] !== tbB[i]) return tbA[i] > tbB[i];
+  return false;
+}
+
+// 1-based position among allScores; null without a valid score. With tiebreaks (one per
+// score) and newTiebreak, equal scores are split by WA's tie-break; otherwise, and on a
+// full tie, the athlete shares the higher position.
+export function rankPosition(allScores, newScore, { tiebreaks = null, newTiebreak = null } = {}) {
   if (newScore === null || newScore === undefined) return null;
-  return 1 + allScores.filter((s) => s !== null && s !== undefined && s > newScore).length;
+  if (tiebreaks === null || newTiebreak === null) {
+    return 1 + allScores.filter((s) => s !== null && s !== undefined && s > newScore).length;
+  }
+  let ahead = 0;
+  allScores.forEach((s, i) => {
+    if (s !== null && s !== undefined && outranks(s, tiebreaks[i], newScore, newTiebreak)) ahead += 1;
+  });
+  return 1 + ahead;
 }

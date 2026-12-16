@@ -167,9 +167,36 @@ def insert_and_recompute(perfs: list[dict], new_perf: dict, best_n: int, *,
     }
 
 
-def rank_position(all_scores: list[float], new_score: float) -> int:
-    """1-based position of `new_score` among `all_scores` (ties: highest position); None
-    when there is no valid score to rank."""
+def tiebreak_key(perfs: list[dict]) -> list[int]:
+    """Performance scores, best first — WA's tie-break order for equal Ranking Scores."""
+    return sorted((_score(p) for p in perfs), reverse=True)
+
+
+def outranks(score_a, tb_a: list[int], score_b, tb_b: list[int]) -> bool:
+    """Is A ranked strictly ahead of B? WA World Ranking Rules (Basics, 'Tie break'): equal
+    Ranking Scores are split by the best Performance Score, then the second best, and so on;
+    if all are equal the athletes share the position (neither outranks the other)."""
+    if score_a is None:
+        return False
+    if score_b is None:
+        return True
+    if score_a != score_b:
+        return score_a > score_b
+    for x, y in zip(tb_a, tb_b):
+        if x != y:
+            return x > y
+    return False
+
+
+def rank_position(all_scores: list[float], new_score: float, *,
+                  tiebreaks: list[list[int]] | None = None,
+                  new_tiebreak: list[int] | None = None) -> int | None:
+    """1-based position of `new_score` among `all_scores`; None when there is no valid score
+    to rank. With `tiebreaks` (one per score) and `new_tiebreak`, equal scores are split by
+    WA's tie-break; otherwise, and on a full tie, the athlete shares the higher position."""
     if new_score is None:
         return None
-    return 1 + sum(1 for s in all_scores if s is not None and s > new_score)
+    if tiebreaks is None or new_tiebreak is None:
+        return 1 + sum(1 for s in all_scores if s is not None and s > new_score)
+    return 1 + sum(1 for s, tb in zip(all_scores, tiebreaks)
+                   if s is not None and outranks(s, tb, new_score, new_tiebreak))

@@ -1,5 +1,6 @@
 // Port of wa_ranking/qualify.py — wildcards + entry-standard achievers + per-country cap + quota.
 // Operates on ranking positions/scores only; see the Python module docstring.
+import { outranks, tiebreakKey } from "./ranking.js";
 
 export function qualifyingField(ranked, quota, {
   maxPerCountry = 3,
@@ -108,8 +109,11 @@ export function athleteStatus(field, name) {
   return ["out", null];
 }
 
-// Score-sorted ranking list, optionally substituting one athlete's score.
-export function buildRanked(athletes, { overrideName = null, overrideScore = null } = {}) {
+// Score-sorted ranking list, optionally substituting one athlete's score. Everyone else
+// keeps WA's order; with overrideTiebreak the substituted athlete is placed by WA's
+// tie-break among equal scores (behind on a full tie). (qualify.build_ranked)
+export function buildRanked(athletes, { overrideName = null, overrideScore = null,
+                                        overrideTiebreak = null } = {}) {
   const rows = athletes.map((a) => {
     let score = a.ranking_score ?? null;
     if (overrideName && a.name.toUpperCase() === overrideName.toUpperCase()) score = overrideScore;
@@ -121,5 +125,17 @@ export function buildRanked(athletes, { overrideName = null, overrideScore = nul
     if (ka !== kb) return kb - ka;
     return (b.ranking_score || 0) - (a.ranking_score || 0);
   });
+  if (overrideName && overrideTiebreak !== null && overrideScore !== null && overrideScore !== undefined) {
+    const key = overrideName.toUpperCase();
+    const idx = rows.findIndex((r) => r.name.toUpperCase() === key);
+    if (idx >= 0) {
+      const tbOf = new Map(athletes.map((a) => [a.name.toUpperCase(), tiebreakKey(a.performances || [])]));
+      const [me] = rows.splice(idx, 1);
+      let at = rows.findIndex((r) =>
+        outranks(overrideScore, overrideTiebreak, r.ranking_score, tbOf.get(r.name.toUpperCase()) || []));
+      if (at < 0) at = rows.length;
+      rows.splice(at, 0, me);
+    }
+  }
   return rows;
 }

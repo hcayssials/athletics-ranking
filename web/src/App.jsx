@@ -155,7 +155,8 @@ function buildResultView(r, champCfg, qualifyOn, methodOpen) {
       maxPerCountry: q.max_per_country,                       // null = no country cap
       inviteReason: invite ? invite.reason : null,            // why this athlete holds a wildcard
       needPts: Math.max(0, Math.round((q.cutoff_score || 0) - r.new_score)),
-      noScore: r.new_score == null,                           // incomplete set: no ranking score
+      noScore: r.new_score == null,
+      tiedAtCutoff: !!q.tied_at_cutoff,                       // equal score, lost the tie-break                           // incomplete set: no ranking score
       es: q.entry_standard || null,                           // entry-standard check (World Champs)
       achieversKnown: !!q.standard_achievers_known,
       achieversCount: q.standard_achievers_count || 0,
@@ -1031,7 +1032,7 @@ function ResultPanel({ rv, onToggle }) {
     else if (q.status === "standard") verdict = { mark: "✓", title: q.alreadyAchieved ? "QUALIFIES — HAS THE ENTRY STANDARD" : "QUALIFIES — ENTRY STANDARD", detail: `${q.alreadyAchieved ? "Already listed by WA with the standard" : "This race meets the standard"} — in regardless of ranking (position #${q.position} of ${q.quota}); ${cap != null ? `the ${cap}-per-country cap still applies` : "no country cap"}.${split}`, bg: "#e3f3e9", fg: "#1b3d2a", bar: "#1f8a4c" };
     else if (q.status === "in") verdict = { mark: "✓", title: "INSIDE THE QUALIFYING ZONE", detail: `Auto-confirmed on score — qualifying position #${q.position} of ${q.quota} (${fieldRules}).${split}`, bg: "#e3f3e9", fg: "#1b3d2a", bar: "#1f8a4c" };
     else if (q.status === "blocked") verdict = { mark: "≈", title: "ELIGIBLE — BUT FEDERATION'S CALL", detail: `Above the cutoff, yet ${q.countryAhead} higher-ranked ${q.country} athletes already hold the ${cap} places. The cap is a maximum — selection is ${q.country}'s decision.`, bg: "#fdebed", fg: "#2f4a6b", bar: "#2f4a6b" };
-    else verdict = { mark: "✕", title: "OUTSIDE THE QUALIFYING ZONE", detail: `${q.noScore ? "No ranking score yet (the set of results isn't complete), so no ranking place" : `Below the cutoff by ${q.needPts} pts at this score`}${q.es ? ` and ${q.es.meets_mark ? "the mark doesn't count for the standard here" : `${q.es.gap_seconds.toFixed(2)}s short of the standard`}` : ""}.${split}`, bg: "#fbe4e1", fg: "#8a2b22", bar: "#c62b35" };
+    else verdict = { mark: "✕", title: "OUTSIDE THE QUALIFYING ZONE", detail: `${q.noScore ? "No ranking score yet (the set of results isn't complete), so no ranking place" : q.tiedAtCutoff ? "Level on points with the last ranking qualifier, but behind on the tie-break (best single performance, then the next)" : `Below the cutoff by ${q.needPts} pts at this score`}${q.es ? ` and ${q.es.meets_mark ? "the mark doesn't count for the standard here" : `${q.es.gap_seconds.toFixed(2)}s short of the standard`}` : ""}.${split}`, bg: "#fbe4e1", fg: "#8a2b22", bar: "#c62b35" };
   }
   // Compact entry-standard line under the race breakdown: "Entry standard 3:30.00 · 1.00s short · 6 have it".
   const esLine = rv.qual && rv.qual.es ? (() => {
@@ -1164,7 +1165,7 @@ function ResultPanel({ rv, onToggle }) {
             {ps.main_event_short > 0 ? <> At least <b>{ps.main_event_short} more must be in the {rv.hypoEvent && rv.hypoEvent.is_main ? "same event" : "main event"}</b> (similar events can only fill the other slots).</> : ""}
             {ps.valid_with_new === false ? " World Athletics gives no ranking score until the set is complete, so this race alone doesn't make them ranked." : ""}
             {ps.best_rank ? ` Career-best rank #${ps.best_rank}${ps.best_rank_weeks ? ` (${ps.best_rank_weeks} weeks spent at it)` : ""}.` : ""}
-            {ps.required_time ? ` To reach the ${ps.target_label} (${Math.round(ps.target_score)}), it would take about ${ps.required_time}.` : ""}
+            {ps.required_time ? ` To get to ${Math.round(ps.target_score)} (${ps.target_label}), it would take about ${ps.required_time}.` : ""}
             {ps.incomplete_window ? " (Window data may be incomplete — couldn't reach the full results feed.)" : ""}
           </div>
         );

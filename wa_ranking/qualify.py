@@ -20,6 +20,8 @@ score was computed.
 """
 from __future__ import annotations
 
+from .ranking import outranks, tiebreak_key
+
 
 def qualifying_field(ranked: list[dict], quota: int, *, max_per_country: int | None = 3,
                      defending_champion: dict | None = None,
@@ -149,8 +151,14 @@ def athlete_status(field: dict, name: str) -> tuple[str, dict | None]:
 
 
 def build_ranked(athletes: list[dict], *, override_name: str | None = None,
-                 override_score: float | None = None) -> list[dict]:
-    """Build a score-sorted ranking list, optionally substituting one athlete's score."""
+                 override_score: float | None = None,
+                 override_tiebreak: list[int] | None = None) -> list[dict]:
+    """Build a score-sorted ranking list, optionally substituting one athlete's score.
+
+    Everyone else keeps WA's published order. With `override_tiebreak` (the athlete's
+    performance scores, best first) the substituted athlete is placed by WA's tie-break
+    against anyone on the same score — ahead of those they beat on it, behind the rest
+    (including a full tie, conservatively)."""
     rows = []
     for a in athletes:
         score = a.get("ranking_score")
@@ -159,4 +167,16 @@ def build_ranked(athletes: list[dict], *, override_name: str | None = None,
         rows.append({"name": a["name"], "country": a.get("country"), "ranking_score": score})
     rows.sort(key=lambda r: (r["ranking_score"] is not None, r["ranking_score"] or 0),
               reverse=True)
+    if override_name and override_tiebreak is not None and override_score is not None:
+        key = override_name.upper()
+        me = next((r for r in rows if r["name"].upper() == key), None)
+        if me is not None:
+            tb_of = {a["name"].upper(): tiebreak_key(a.get("performances") or [])
+                     for a in athletes}
+            rows.remove(me)
+            at = next((i for i, r in enumerate(rows)
+                       if outranks(override_score, override_tiebreak,
+                                   r["ranking_score"], tb_of.get(r["name"].upper(), []))),
+                      len(rows))
+            rows.insert(at, me)
     return rows

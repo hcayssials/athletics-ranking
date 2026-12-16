@@ -169,3 +169,22 @@ def test_fixed_window_includes_its_first_and_last_day():
 
 def test_rank_position_is_none_without_a_score():
     assert rank_position([1300, 1200], None) is None
+
+
+# --- WA tie-break: equal Ranking Scores split by best Performance Score, then the next ---
+
+def test_outranks_uses_best_performance_then_the_next():
+    from wa_ranking.ranking import outranks
+    assert outranks(1177, [1218, 1163, 1150], 1177, [1213, 1173, 1145])
+    assert not outranks(1177, [1213, 1173, 1145], 1177, [1218, 1163, 1150])
+    assert outranks(1177, [1213, 1174, 1140], 1177, [1213, 1173, 1145])   # second best decides
+    assert not outranks(1177, [1213, 1173], 1177, [1213, 1173])           # full tie: shared
+    assert outranks(1178, [1000], 1177, [1400])                           # score first
+
+
+def test_rank_position_applies_the_tie_break():
+    scores, tbs = [1200, 1177, 1177], [[1250], [1220], [1200]]
+    assert rank_position(scores, 1177, tiebreaks=tbs, new_tiebreak=[1210]) == 3
+    assert rank_position(scores, 1177, tiebreaks=tbs, new_tiebreak=[1230]) == 2
+    assert rank_position(scores, 1177, tiebreaks=tbs, new_tiebreak=[1220]) == 2  # full tie with #2: shares it
+    assert rank_position(scores, 1177) == 2   # no tie-break data: shares the higher place

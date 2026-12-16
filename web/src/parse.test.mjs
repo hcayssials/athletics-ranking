@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { mainCode, parseQuery, bestPerf, matchAthlete, parseTime, parseTimeStrict, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
 import { findAthlete } from "./engine/whatif.js";
 import { parseTime as engineParseTime } from "./engine/scoring.js";
+import { outranks, rankPosition } from "./engine/ranking.js";
+import { buildRanked } from "./engine/qualify.js";
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
 const readJson = (p) => JSON.parse(readFileSync(join(DATA, p), "utf-8"));
@@ -52,6 +54,18 @@ for (const bad of ["3:3150", "1:89.00", "3:29.50abc", "3:30.0105", "nan", "1_0",
      "findAthlete ambiguous partial throws");
   eq(findAthlete(list, "Emmanuel Korir", { exactOnly: true }), null, "findAthlete exactOnly");
 }
+
+// --- WA tie-break (mirrors tests/test_ranking.py + test_qualify.py) ---
+eq(outranks(1177, [1218, 1163, 1150], 1177, [1213, 1173, 1145]), true, "tie-break best perf");
+eq(outranks(1177, [1213, 1174, 1140], 1177, [1213, 1173, 1145]), true, "tie-break second best");
+eq(outranks(1177, [1213, 1173], 1177, [1213, 1173]), false, "full tie shared");
+eq(rankPosition([1200, 1177, 1177], 1177, { tiebreaks: [[1250], [1220], [1200]], newTiebreak: [1230] }), 2, "rank with tie-break");
+eq(buildRanked([
+  { name: "A", country: "X", ranking_score: 1177, performances: [{ performance_score: 1230 }] },
+  { name: "B", country: "Y", ranking_score: 1177, performances: [{ performance_score: 1213 }] },
+  { name: "ME", country: "Z", ranking_score: 1100, performances: [] },
+], { overrideName: "ME", overrideScore: 1177, overrideTiebreak: [1218] }).map((r) => r.name),
+   ["A", "ME", "B"], "buildRanked places override by tie-break");
 
 // --- parseQuery ---
 eq(parseQuery("What if Wightman wins a Diamond League final in 3:27.8?", "1500m_men"),
