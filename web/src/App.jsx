@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { getMeta, getRankings, getAthlete, searchAthletes, runWhatIf, getRequired } from "./api.js";
-import { parseTimeStrict, surnameOf, bestPerf, matchAthlete, parseQuery, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
+import { readTime, fmtTime, surnameOf, bestPerf, matchAthlete, parseQuery, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
 import { INK, SURFACE, BG, ACCENT, MUTE, MONO } from "./theme.js";
 import { track, analyticsOn } from "./analytics.js";
 
@@ -331,12 +331,14 @@ export default function App() {
       name = deriveName(profile) || profile;
     }
     if (!name) { setError("Enter an athlete — a name from the list, or a World Athletics link."); setResult(null); return; }
-    if (!parseTimeStrict(f.time)) { setError("Enter a time like 3:29.00 (minutes:seconds, up to two decimals)."); setResult(null); return; }
+    const secs = readTime(f.time);
+    if (secs === null) { setError("Couldn't read that time. Try 3:29.50, 3.29.50 or just 32950."); setResult(null); return; }
+    const time = fmtTime(secs);   // what we read, in the engine's m:ss.xx form
     setBusy(true); setError(""); setCandidates(null);
     try {
       const champQual = !!((meta.championships.find((x) => x.key === champ) || {}).has_qualification);
       const r = await runWhatIf({
-        event: ev, championship: champ, athlete: name, time: f.time,
+        event: ev, championship: champ, athlete: name, time,
         category: f.category, place: Math.max(1, parseInt(f.place) || 1),
         qualify: champQual && f.qualify,
         ...(f.subEvent && f.subEvent !== "main" ? { sub_event: f.subEvent } : {}),
@@ -351,7 +353,7 @@ export default function App() {
       // Reflect the scenario in the address bar so it can be copied / bookmarked / shared.
       const q = scenarioToQuery({
         champ, ev, name: r.athlete || name, profile,
-        time: f.time, place: Math.max(1, parseInt(f.place) || 1),
+        time, place: Math.max(1, parseInt(f.place) || 1),
         category: f.category, subEvent: f.subEvent, qualify: f.qualify, hasQual: champQual,
       });
       window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
@@ -723,7 +725,23 @@ export default function App() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 14 }}>
               <div>
                 <label style={labelStyle}>Time</label>
-                <input value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} placeholder="3:29.00" style={{ ...inputStyle, fontFamily: MONO }} />
+                {/* Lenient: "3.29.5", "3 29 50" or plain digits "32950" all work (readTime);
+                    the line under the box shows how it was read, and blur tidies it. */}
+                <input value={form.time} inputMode="decimal" autoComplete="off"
+                  onChange={(e) => setForm({ ...form, time: e.target.value })}
+                  onBlur={() => { const s = readTime(form.time); if (s !== null) setForm((f) => ({ ...f, time: fmtTime(s) })); }}
+                  placeholder="3:29.00" style={{ ...inputStyle, fontFamily: MONO }} />
+                {(() => {
+                  const raw = (form.time || "").trim();
+                  if (!raw) return null;
+                  const s = readTime(raw);
+                  if (s !== null && fmtTime(s) === raw) return null;   // already tidy
+                  return (
+                    <div style={{ marginTop: 4, fontFamily: MONO, fontSize: 11.5, color: s === null ? "#9c352a" : "#6b7480" }}>
+                      {s === null ? "not a time yet" : `reads as ${fmtTime(s)}`}
+                    </div>
+                  );
+                })()}
               </div>
               <div>
                 <label style={labelStyle}>Finish place</label>

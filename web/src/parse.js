@@ -12,12 +12,37 @@ export function parseTime(t) {
   return +m[1] * 60 + +m[2] + (m[3] ? +("0." + m[3]) : 0);
 }
 
-// The console's time field must be a time and nothing else: m:ss with up to two decimals
-// (dot or comma). Returns seconds, or null for anything the engine would mis-read.
-export function parseTimeStrict(t) {
-  const s = String(t ?? "").trim();
-  if (!/^\d{1,2}:[0-5]\d(?:[.,]\d{1,2})?$/.test(s)) return null;
-  return parseTime(s);
+// Read the console's time field leniently: any separator works, or none at all.
+//   "3:31.50", "3.31.50", "3 31 50", "3'31\"50", "3:31,5"  -> 3:31.50
+//   "3:31", "3.31"                                       -> 3:31.00
+//   "331" / "2730" (minutes + seconds)                   -> 3:31.00 / 27:30.00
+//   "33150" / "273010" (+ hundredths)                    -> 3:31.50 / 27:30.10
+//   "331.50" (no colon before the seconds)               -> 3:31.50
+// Returns seconds, or null when it can't be read as one time (letters, seconds >= 60, a
+// lone digit after a separator such as "3.5"). The UI shows how it read the input.
+export function readTime(input) {
+  const s = String(input ?? "").trim();
+  if (!s || /[^\d\s:.,'"’”′″]/.test(s)) return null;
+  const g = s.split(/[^\d]+/).filter(Boolean);
+  let m, ss, ff = "";
+  if (g.length === 1) {
+    const d = g[0];
+    if (d.length === 3 || d.length === 4) { m = d.slice(0, -2); ss = d.slice(-2); }
+    else if (d.length === 5 || d.length === 6) { m = d.slice(0, -4); ss = d.slice(-4, -2); ff = d.slice(-2); }
+    else return null;
+  } else if (g.length === 2) {
+    const [a, b] = g;
+    if (a.length <= 2 && b.length === 2) { m = a; ss = b; }                       // 3:31
+    else if ((a.length === 3 || a.length === 4) && b.length <= 2) {             // 331.50
+      m = a.slice(0, -2); ss = a.slice(-2); ff = b;
+    } else return null;
+  } else if (g.length === 3) {
+    [m, ss, ff] = g;
+    if (m.length > 2 || ss.length !== 2 || ff.length > 2) return null;
+  } else return null;
+  if (+ss >= 60) return null;
+  const secs = +m * 60 + +ss + +(ff.padEnd(2, "0")) / 100;
+  return secs > 0 ? secs : null;
 }
 
 export function fmtTime(sec) {
