@@ -85,10 +85,13 @@ Body (only `event`, `athlete`, `time` required):
   compatriots for {max_per_country} places — the federation's call"), or **below the cutoff**.
   `is_defending_champion` ⇒ "qualifies by bye."
 - `profile_summary` (present only for unranked, via `profile`): `{ranked, best_rank,
-  counting_now, counting_with_new, short_of_full_set, required_time, target_label,
-  target_score, incomplete_window}` — render the "currently unranked (best ever #X) · N
-  counting results, M short of a full set · would average {new_score} · would rank #{new_rank}
-  raw · to reach the {target_label} ({target_score}) needs ~{required_time}" narrative.
+  counting_now, counting_with_new, short_of_full_set, main_event_short, valid_with_new,
+  required_time, target_label, target_score, incomplete_window}` — render the "currently
+  unranked (best ever #X) · N counting results, M short of a full set · would average
+  {new_score} · would rank #{new_rank} raw · to reach the {target_label} ({target_score}) needs
+  ~{required_time}" narrative. WA gives no ranking score to an incomplete set (best_n results,
+  main_event_min of them in the main event): then `new_score`/`new_rank` are null,
+  `valid_with_new` is false and `required_time` is null (one race can't complete the set).
 
 ---
 

@@ -45,6 +45,7 @@ from wa_ranking.api import meta as api_meta, rankings as api_rankings
 from wa_ranking.config import (DATA_DIR, load_championships, load_events,
                                load_placing_scores, load_result_table, _load_json)
 from wa_ranking.scoring import format_seconds, parse_time
+import wa_ranking.whatif as whatif_mod
 from wa_ranking.whatif import required_targets, what_if
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -180,13 +181,23 @@ def build_vectors() -> None:
                 out = fn(inputs["event"], inputs["athlete"], championship=inputs["championship"],
                          place=inputs["place"], category=inputs["category"])
             else:
-                out = fn(inputs["event"], inputs["athlete"], inputs["time"],
-                         category=inputs.get("category", "GW"), place=inputs.get("place", 2),
-                         championship=inputs["championship"],
-                         as_of=date.fromisoformat(inputs["as_of"]),
-                         qualify=inputs.get("qualify", False),
-                         qualification_window=inputs.get("qualification_window", False),
-                         sub_event=inputs.get("sub_event"), verbose=False)
+                # Unranked (profile) athletes: the vector carries a synthetic profile, served
+                # in place of the network fetch (the JS harness passes it as profileInfo).
+                prof = inputs.get("profile_info")
+                saved = whatif_mod.fetch_profile
+                if prof is not None:
+                    whatif_mod.fetch_profile = lambda *a, **k: json.loads(json.dumps(prof))
+                try:
+                    out = fn(inputs["event"], inputs["athlete"], inputs["time"],
+                             category=inputs.get("category", "GW"), place=inputs.get("place", 2),
+                             championship=inputs["championship"],
+                             as_of=date.fromisoformat(inputs["as_of"]),
+                             qualify=inputs.get("qualify", False),
+                             qualification_window=inputs.get("qualification_window", False),
+                             profile="vector-profile" if prof is not None else None,
+                             sub_event=inputs.get("sub_event"), verbose=False)
+                finally:
+                    whatif_mod.fetch_profile = saved
             vectors.append({"kind": kind, "inputs": inputs, "expect": out})
         except (ValueError, RuntimeError) as e:
             vectors.append({"kind": kind, "inputs": inputs, "expect_error": str(e)})
@@ -224,6 +235,13 @@ def build_vectors() -> None:
                                      "athlete": ath["name"], "place": 1, "category": "GW"})
                     add("required", {"event": event, "championship": champ,
                                      "athlete": ath["name"], "place": 3, "category": "B"})
+                    # Unranked athletes: empty / short / similar-only / complete-with-this-race.
+                    for prof, sub_ev in _synthetic_profiles(ev_cfg, as_of):
+                        add("whatif", {"event": event, "championship": champ,
+                                       "athlete": prof["name"], "time": t,
+                                       "as_of": as_of.isoformat(), "qualify": quota_here,
+                                       "profile_info": prof,
+                                       **({"sub_event": sub_ev} if sub_ev else {})})
                     # Typed-time edge cases: a decimal comma is read as a decimal point;
                     # typos must be refused (identical error text in both engines).
                     for bad in (t.replace(".", ","), t.replace(".", ""), "1:89.00", t + "x"):
@@ -270,6 +288,35 @@ def build_vectors() -> None:
     _dump(VECTORS_PATH, {"as_of": as_of.isoformat(), "count": len(vectors), "vectors": vectors})
     errs = sum(1 for v in vectors if "expect_error" in v)
     print(f"Vectors: {len(vectors)} ({errs} error-cases) -> {VECTORS_PATH}")
+
+
+def _synthetic_profiles(ev_cfg: dict, as_of: date) -> list[tuple[dict, str | None]]:
+    """Unranked-athlete fixtures for the parity gate (WA's rule: best_n results, main_min of
+    them in the main event, else no ranking score)."""
+    best_n, main_min = ev_cfg["best_n"], ev_cfg.get("main_event_min", 0)
+    code = ev_cfg["main_event_codes"][0]
+    day = as_of.replace(day=1).isoformat()
+
+    def perf(i, main, score):
+        return {"date": day, "competition": f"Meet {i}", "category": "A",
+                "discipline_code": code if main else "SIMILAR", "place": 3,
+                "mark": "0:00.00", "result_score": score - 70, "placing_score": 70,
+                "performance_score": score, "is_main": main}
+
+    def prof(perfs):
+        return {"name": "Vector UNRANKED", "country": "ZZZ", "performances": perfs,
+                "ranked": False, "best_rank": None, "best_rank_weeks": None,
+                "incomplete_window": False}
+
+    alt = next((a["key"] for a in ev_cfg.get("alt_events", ()) if a.get("indoor")), None) \
+        or next((a["key"] for a in ev_cfg.get("alt_events", ())), None)
+    one_short = [perf(i, i < main_min - 1 or i == 0, 1150 + 10 * i) for i in range(best_n - 1)]
+    return [
+        (prof([]), None),                                              # nothing yet
+        (prof(one_short), None),                                       # this race completes it
+        (prof([perf(i, False, 1250) for i in range(best_n + 1)]), alt),  # similar events only
+        (prof([perf(i, True, 1200 - i) for i in range(best_n)]), None),  # already a full set
+    ]
 
 
 def _alt_time(alt: dict, ev_cfg: dict) -> str:

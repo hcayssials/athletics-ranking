@@ -19,8 +19,11 @@ def test_ranking_score_floors_mean_of_returned_set():
     assert ranking_score(perfs, 5) == 1356            # 6781/5 = 1356.2 -> floor 1356
 
 
-def test_ranking_score_fewer_than_n_averages_over_actual_count():
-    assert ranking_score([p(1400), p(1300)], 5) == 1350
+def test_ranking_score_none_with_fewer_than_n_results():
+    # WA World Ranking Rules, Basics 2.7: too few Performance Scores -> no valid Ranking
+    # Score (not an average over the results there are).
+    assert ranking_score([p(1400), p(1300)], 5) is None
+    assert ranking_score([p(1400), p(1300), p(1200), p(1100), p(1000)], 5) == 1200
 
 
 def test_ranking_score_none_when_empty():
@@ -134,3 +137,35 @@ def test_resolve_window_rolling_and_fixed():
     assert resolve_window(12, date(2026, 6, 16)) == (date(2025, 6, 16), date(2026, 6, 16))
     assert resolve_window(12, date(2026, 6, 16), window_start=date(2025, 7, 27),
                           window_end=date(2026, 7, 26)) == (date(2025, 7, 27), date(2026, 7, 26))
+
+
+# --- WA rule: a valid set needs best_n results, main_event_min of them in the main event ---
+
+MAIN = {"main_event_codes": ("1500",), "main_event_min": 3}
+
+
+def test_similar_events_fill_at_most_the_non_main_slots():
+    # 1 x 1500m + 4 x Mile: only 2 Miles may count (5 - 3), so the set stays short.
+    perfs = [p(1200)] + [p(1250, disc="MILE") for _ in range(4)]
+    counting = select_counting(perfs, 5, **MAIN)
+    assert len(counting) == 3
+    assert sum(1 for c in counting if c["discipline_code"] == "MILE") == 2
+    assert ranking_score(perfs, 5, **MAIN) is None
+
+
+def test_short_of_main_event_results_means_no_score():
+    perfs = [p(1300), p(1290)] + [p(1250, disc="MILE") for _ in range(3)]
+    assert ranking_score(perfs, 5, **MAIN) is None
+    assert ranking_score(perfs + [p(1100)], 5, **MAIN) == (1300 + 1290 + 1250 + 1250 + 1100) // 5
+
+
+def test_fixed_window_includes_its_first_and_last_day():
+    perfs = [p(1300, d="2026-08-23"), p(1290, d="2027-08-22"), p(1280, d="2026-08-22"),
+             p(1270, d="2027-08-23")]
+    counting = select_counting(perfs, 5, window_start=date(2026, 8, 23),
+                               window_end=date(2027, 8, 22))
+    assert sorted(c["date"] for c in counting) == ["2026-08-23", "2027-08-22"]
+
+
+def test_rank_position_is_none_without_a_score():
+    assert rank_position([1300, 1200], None) is None

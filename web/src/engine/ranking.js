@@ -55,7 +55,7 @@ export function selectCounting(candidates, bestN, {
       const d = toDate(p.date);
       const start = windowStart || "0001-01-01";
       const end = windowEnd || "9999-12-31";
-      if (d !== null && start < d && d <= end) pool.push(p);
+      if (d !== null && start <= d && d <= end) pool.push(p); // both ends inclusive
     }
   }
   pool.sort((a, b) => score(b) - score(a)); // stable, like Python list.sort
@@ -68,30 +68,51 @@ export function selectCounting(candidates, bestN, {
   }
 
   // 3. Fill remaining slots by score (best of the rest; may add further main events).
+  //    Similar events only ever hold the bestN - mainEventMin non-main slots.
   const selIds = new Set(selected);
-  selected = selected.concat(
-    pool.filter((p) => !selIds.has(p)).slice(0, bestN - selected.length));
+  const nonMainCap = (mainCodes.size && mainEventMin > 0) ? bestN - mainEventMin : bestN;
+  let nonMain = selected.filter((p) => !mainCodes.has(p.discipline_code)).length;
+  for (const p of pool) {
+    if (selected.length >= bestN) break;
+    if (selIds.has(p)) continue;
+    if (!mainCodes.has(p.discipline_code)) {
+      if (nonMain >= nonMainCap) continue;
+      nonMain += 1;
+    }
+    selected.push(p);
+  }
 
   selected.sort((a, b) => score(b) - score(a));
   return selected.slice(0, bestN);
 }
 
-// Floored mean of the counting performances plus the world-record bonus (null if there
-// are none).
+// WA World Ranking Rules (Basics 2.7): bestN Performance Scores, at least mainEventMin of
+// them in the Main Event — otherwise no valid Ranking Score at all. (ranking.is_valid_set)
+export function isValidSet(counting, bestN, { mainEventCodes = [], mainEventMin = 0 } = {}) {
+  if (counting.length < bestN) return false;
+  if (mainEventCodes.length && mainEventMin > 0) {
+    const codes = new Set(mainEventCodes);
+    return counting.filter((p) => codes.has(p.discipline_code)).length >= mainEventMin;
+  }
+  return true;
+}
+
+const floored = (rows, bestN, bonus, sel) =>
+  rows.length && isValidSet(rows, bestN, sel)
+    ? Math.floor(rows.reduce((s, p) => s + score(p), 0) / rows.length) + bonus : null;
+
+// Floored mean of the counting performances plus the world-record bonus; null when the
+// counting set isn't a valid one.
 export function rankingScore(perfs, bestN, sel = {}, bonus = 0) {
-  const counting = selectCounting(perfs, bestN, sel);
-  if (!counting.length) return null;
-  return Math.floor(counting.reduce((s, p) => s + score(p), 0) / counting.length) + bonus;
+  return floored(selectCounting(perfs, bestN, sel), bestN, bonus, sel);
 }
 
 // The world-record bonus sits on top of both scores (it doesn't depend on the counting set).
 export function insertAndRecompute(perfs, newPerf, bestN, sel = {}, bonus = 0) {
   const oldCounting = selectCounting(perfs, bestN, sel);
   const newCounting = selectCounting(perfs.concat([newPerf]), bestN, sel);
-  const floored = (rows) =>
-    rows.length ? Math.floor(rows.reduce((s, p) => s + score(p), 0) / rows.length) + bonus : null;
-  const oldScore = floored(oldCounting);
-  const newScore = floored(newCounting);
+  const oldScore = floored(oldCounting, bestN, bonus, sel);
+  const newScore = floored(newCounting, bestN, bonus, sel);
   return {
     old_score: oldScore,
     new_score: newScore,
@@ -104,5 +125,6 @@ export function insertAndRecompute(perfs, newPerf, bestN, sel = {}, bonus = 0) {
 
 // 1-based position among allScores (ties: highest position).
 export function rankPosition(allScores, newScore) {
+  if (newScore === null || newScore === undefined) return null;
   return 1 + allScores.filter((s) => s !== null && s !== undefined && s > newScore).length;
 }

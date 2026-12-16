@@ -79,6 +79,7 @@ for (const [i, v] of vectors.entries()) {
           qualify: inp.qualify ?? false,
           qualificationWindow: inp.qualification_window ?? false,
           subEvent: inp.sub_event ?? null,
+          profileInfo: inp.profile_info ?? null,
         });
   } catch (e) {
     err = e;

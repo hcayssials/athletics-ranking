@@ -279,7 +279,7 @@ def what_if(event: str, athlete: str, new_time: str | float,
         cutoff = field_new["cutoff_score"]
         country_ahead = sum(1 for a in data["athletes"]
                             if a is not ath and a.get("country") == ath.get("country")
-                            and (a.get("ranking_score") or 0) > new_score)
+                            and (a.get("ranking_score") or 0) > (new_score or 0))
         qualification = {
             "quota": quota,
             "quota_is_total_field": champ.get("quota_is_total_field", False),
@@ -338,8 +338,13 @@ def what_if(event: str, athlete: str, new_time: str | float,
         list_scores = [a["ranking_score"] for a in data["athletes"] if a.get("ranking_score")]
         target = (qualification["cutoff_score"] if qualification else
                   (min(list_scores) if list_scores else None))
+        mains_old = sum(1 for p in old_counting if p.get("discipline_code") in set(main_codes))
+        mains_new = sum(1 for p in new_counting if p.get("discipline_code") in set(main_codes))
+        # The solver assumes one main-event race: it only has an answer if that race would
+        # complete a valid set (WA: best_n results, main_min of them in the main event).
+        completable = len(old_counting) >= best_n - 1 and mains_old >= main_min - 1
         req = _required_time(event, old_counting, best_n, breakdown["placing_score"], target) \
-            if target is not None else (None, None)
+            if target is not None and completable else (None, None)
         profile_summary = {
             "source": "profile",
             "ranked": profile_info["ranked"],
@@ -348,6 +353,8 @@ def what_if(event: str, athlete: str, new_time: str | float,
             "counting_now": len(old_counting),
             "counting_with_new": len(new_counting),
             "short_of_full_set": max(0, best_n - len(new_counting)),
+            "main_event_short": max(0, main_min - mains_new),   # main-event results missing
+            "valid_with_new": new_score is not None,
             "target_score": target,
             "target_label": ("qualifying cutoff" if qualification else "lowest ranked on list"),
             "required_time": req[0],
@@ -408,7 +415,7 @@ def what_if(event: str, athlete: str, new_time: str | float,
         "old_rank": old_rank,
         "new_rank": new_rank,
         "list_size": len(data["athletes"]),  # how many athletes we actually track (≈ top 100)
-        "rank_delta": (None if old_rank is None else old_rank - new_rank),
+        "rank_delta": (None if old_rank is None or new_rank is None else old_rank - new_rank),
         "old_counting": recompute["old_counting"],
         "new_counting": recompute["new_counting"],
         "qualification": qualification,
@@ -674,10 +681,17 @@ def _format_profile_result(r: dict, ps: dict) -> list[str]:
     if ps["short_of_full_set"]:
         lines.append(f"                    still {ps['short_of_full_set']} short of a full "
                      f"{r['assumptions']['best_n']}-performance set")
-    lines.append(f"  Would average   : {r['new_score']} points "
-                 f"(over {ps['counting_with_new']} results, with this race)")
-    lines.append(f"  Would rank      : ~#{r['new_rank']} by score (raw position, before the "
-                 "3-per-country cap; see QUALIFICATION for the cap-adjusted picture)")
+    if ps.get("main_event_short"):
+        lines.append(f"                    and {ps['main_event_short']} more must be in the "
+                     f"{r['main_event_rule']['main_label']}")
+    if r["new_score"] is None:
+        lines.append("  Would rank      : still unranked — WA gives no ranking score until the "
+                     "set is complete")
+    else:
+        lines.append(f"  Would average   : {r['new_score']} points "
+                     f"(over {ps['counting_with_new']} results, with this race)")
+        lines.append(f"  Would rank      : ~#{r['new_rank']} by score (raw position, before the "
+                     "3-per-country cap; see QUALIFICATION for the cap-adjusted picture)")
     if ps["required_time"]:
         lines.append(f"  To reach the {ps['target_label']} ({ps['target_score']}), the race "
                      f"would need ~{ps['required_time']} (before placing points)")

@@ -286,7 +286,7 @@ export function whatIf(ctx, {
 
     const cutoff = fieldNew.cutoff_score;
     const countryAhead = data.athletes.filter((a) =>
-      a !== ath && a.country === ath.country && (a.ranking_score || 0) > newScore).length;
+      a !== ath && a.country === ath.country && (a.ranking_score || 0) > (newScore || 0)).length;
     qualification = {
       quota,
       quota_is_total_field: champ.quota_is_total_field ?? false,
@@ -348,7 +348,12 @@ export function whatIf(ctx, {
     const listScores = data.athletes.map((a) => a.ranking_score).filter((s) => s);
     const target = qualification ? qualification.cutoff_score
       : listScores.length ? Math.min(...listScores) : null;
-    const req = target !== null
+    const codes = new Set(mainCodes);
+    const mainsOld = oldCounting.filter((p) => codes.has(p.discipline_code)).length;
+    const mainsNew = newCounting.filter((p) => codes.has(p.discipline_code)).length;
+    // One main-event race only answers if it would complete a valid set.
+    const completable = oldCounting.length >= bestN - 1 && mainsOld >= mainMin - 1;
+    const req = target !== null && completable
       ? requiredTime(ctx, ev, oldCounting, bestN, breakdown.placing_score, target)
       : [null, null];
     profileSummary = {
@@ -359,6 +364,8 @@ export function whatIf(ctx, {
       counting_now: oldCounting.length,
       counting_with_new: newCounting.length,
       short_of_full_set: Math.max(0, bestN - newCounting.length),
+      main_event_short: Math.max(0, mainMin - mainsNew),
+      valid_with_new: newScore !== null,
       target_score: target,
       target_label: qualification ? "qualifying cutoff" : "lowest ranked on list",
       required_time: req[0],
@@ -421,7 +428,7 @@ export function whatIf(ctx, {
     old_rank: oldRank,
     new_rank: newRank,
     list_size: data.athletes.length,
-    rank_delta: oldRank === null ? null : oldRank - newRank,
+    rank_delta: oldRank === null || newRank === null ? null : oldRank - newRank,
     old_counting: recompute.old_counting,
     new_counting: recompute.new_counting,
     qualification,

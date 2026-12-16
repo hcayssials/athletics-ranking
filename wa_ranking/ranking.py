@@ -83,7 +83,7 @@ def select_counting(candidates: list[dict], best_n: int, *,
             d = _to_date(p.get("date"))
             start = window_start or date.min
             end = window_end or date.max
-            if d is not None and start < d <= end:
+            if d is not None and start <= d <= end:   # both ends inclusive (WA's window dates)
                 pool.append(p)
     pool.sort(key=_score, reverse=True)
 
@@ -96,25 +96,55 @@ def select_counting(candidates: list[dict], best_n: int, *,
         selected = mains[: min(main_event_min, best_n)]
 
     # 3. Fill remaining slots by score (best of the rest; may add further main events).
+    #    Similar events can only ever hold the best_n - main_event_min non-main slots: an
+    #    athlete short of main-event results is left with a short (invalid) set rather than
+    #    one padded out with similar events.
     sel_ids = {id(p) for p in selected}
-    selected += [p for p in pool if id(p) not in sel_ids][: best_n - len(selected)]
+    non_main_cap = (best_n - main_event_min) if (main_codes and main_event_min > 0) else best_n
+    non_main = sum(1 for p in selected if p.get("discipline_code") not in main_codes)
+    for p in pool:
+        if len(selected) >= best_n:
+            break
+        if id(p) in sel_ids:
+            continue
+        if p.get("discipline_code") not in main_codes:
+            if non_main >= non_main_cap:
+                continue
+            non_main += 1
+        selected.append(p)
 
     selected.sort(key=_score, reverse=True)
     return selected[:best_n]
 
 
+def is_valid_set(counting: list[dict], best_n: int, *, main_event_codes: tuple[str, ...] = (),
+                 main_event_min: int = 0, **_ignored) -> bool:
+    """WA World Ranking Rules (Basics 2.7): to be ranked an athlete needs `best_n` Performance
+    Scores, at least `main_event_min` of them in the Main Event; otherwise there is no valid
+    Ranking Score at all (not an average over fewer results)."""
+    if len(counting) < best_n:
+        return False
+    if main_event_codes and main_event_min > 0:
+        mains = sum(1 for p in counting if p.get("discipline_code") in set(main_event_codes))
+        return mains >= main_event_min
+    return True
+
+
+def _floored(rows: list[dict], best_n: int, bonus: int, sel: dict) -> int | None:
+    if not rows or not is_valid_set(rows, best_n, **sel):
+        return None
+    return math.floor(sum(_score(p) for p in rows) / len(rows)) + bonus
+
+
 def ranking_score(perfs: list[dict], best_n: int, *, bonus: int = 0, **sel) -> int | None:
-    """Floored mean of the counting performances plus the world-record `bonus` (None if
-    there are none).
+    """Floored mean of the counting performances plus the world-record `bonus`; None when
+    the counting set isn't a valid one (see is_valid_set).
 
     With no selection kwargs this is the baseline: floor(mean(perfs)) + bonus — matching WA
     exactly, since `perfs` is already WA's counting set. `sel` accepts the `select_counting`
     keywords.
     """
-    counting = select_counting(perfs, best_n, **sel)
-    if not counting:
-        return None
-    return math.floor(sum(_score(p) for p in counting) / len(counting)) + bonus
+    return _floored(select_counting(perfs, best_n, **sel), best_n, bonus, sel)
 
 
 def insert_and_recompute(perfs: list[dict], new_perf: dict, best_n: int, *,
@@ -125,10 +155,8 @@ def insert_and_recompute(perfs: list[dict], new_perf: dict, best_n: int, *,
     old_counting = select_counting(perfs, best_n, **sel)
     new_counting = select_counting(perfs + [new_perf], best_n, **sel)
 
-    def floored(rows):
-        return math.floor(sum(_score(p) for p in rows) / len(rows)) + bonus if rows else None
-
-    old_score, new_score = floored(old_counting), floored(new_counting)
+    old_score = _floored(old_counting, best_n, bonus, sel)
+    new_score = _floored(new_counting, best_n, bonus, sel)
     return {
         "old_score": old_score,
         "new_score": new_score,
@@ -140,5 +168,8 @@ def insert_and_recompute(perfs: list[dict], new_perf: dict, best_n: int, *,
 
 
 def rank_position(all_scores: list[float], new_score: float) -> int:
-    """1-based position of `new_score` among `all_scores` (ties: highest position)."""
+    """1-based position of `new_score` among `all_scores` (ties: highest position); None
+    when there is no valid score to rank."""
+    if new_score is None:
+        return None
     return 1 + sum(1 for s in all_scores if s is not None and s > new_score)

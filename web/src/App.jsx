@@ -155,6 +155,7 @@ function buildResultView(r, champCfg, qualifyOn, methodOpen) {
       maxPerCountry: q.max_per_country,                       // null = no country cap
       inviteReason: invite ? invite.reason : null,            // why this athlete holds a wildcard
       needPts: Math.max(0, Math.round((q.cutoff_score || 0) - r.new_score)),
+      noScore: r.new_score == null,                           // incomplete set: no ranking score
       es: q.entry_standard || null,                           // entry-standard check (World Champs)
       achieversKnown: !!q.standard_achievers_known,
       achieversCount: q.standard_achievers_count || 0,
@@ -173,7 +174,8 @@ function buildResultView(r, champCfg, qualifyOn, methodOpen) {
     oldRank: r.old_rank, newRank: r.new_rank, rankDelta: rd,
     // An unranked athlete who lands past the tracked list isn't "101st" — we only know they'd
     // miss the top N (new_rank maxes out at list_size + 1).
-    listSize: r.list_size, outsideList: unranked && r.list_size != null && r.new_rank > r.list_size,
+    listSize: r.list_size, outsideList: unranked && r.list_size != null && r.new_rank != null && r.new_rank > r.list_size,
+    stillUnranked: unranked && r.new_rank == null,   // WA: no score until the set is complete
     oldScore: unranked ? r.recomputed_old_score : r.official_ranking_score, newScore: r.new_score, scoreDelta: sd,
     hypo: r.hypothetical_performance,
     counts: r.new_perf_counts,
@@ -1029,7 +1031,7 @@ function ResultPanel({ rv, onToggle }) {
     else if (q.status === "standard") verdict = { mark: "✓", title: q.alreadyAchieved ? "QUALIFIES — HAS THE ENTRY STANDARD" : "QUALIFIES — ENTRY STANDARD", detail: `${q.alreadyAchieved ? "Already listed by WA with the standard" : "This race meets the standard"} — in regardless of ranking (position #${q.position} of ${q.quota}); ${cap != null ? `the ${cap}-per-country cap still applies` : "no country cap"}.${split}`, bg: "#e3f3e9", fg: "#1b3d2a", bar: "#1f8a4c" };
     else if (q.status === "in") verdict = { mark: "✓", title: "INSIDE THE QUALIFYING ZONE", detail: `Auto-confirmed on score — qualifying position #${q.position} of ${q.quota} (${fieldRules}).${split}`, bg: "#e3f3e9", fg: "#1b3d2a", bar: "#1f8a4c" };
     else if (q.status === "blocked") verdict = { mark: "≈", title: "ELIGIBLE — BUT FEDERATION'S CALL", detail: `Above the cutoff, yet ${q.countryAhead} higher-ranked ${q.country} athletes already hold the ${cap} places. The cap is a maximum — selection is ${q.country}'s decision.`, bg: "#fdebed", fg: "#2f4a6b", bar: "#2f4a6b" };
-    else verdict = { mark: "✕", title: "OUTSIDE THE QUALIFYING ZONE", detail: `Below the cutoff by ${q.needPts} pts at this score${q.es ? ` and ${q.es.meets_mark ? "the mark doesn't count for the standard here" : `${q.es.gap_seconds.toFixed(2)}s short of the standard`}` : ""}.${split}`, bg: "#fbe4e1", fg: "#8a2b22", bar: "#c62b35" };
+    else verdict = { mark: "✕", title: "OUTSIDE THE QUALIFYING ZONE", detail: `${q.noScore ? "No ranking score yet (the set of results isn't complete), so no ranking place" : `Below the cutoff by ${q.needPts} pts at this score`}${q.es ? ` and ${q.es.meets_mark ? "the mark doesn't count for the standard here" : `${q.es.gap_seconds.toFixed(2)}s short of the standard`}` : ""}.${split}`, bg: "#fbe4e1", fg: "#8a2b22", bar: "#c62b35" };
   }
   // Compact entry-standard line under the race breakdown: "Entry standard 3:30.00 · 1.00s short · 6 have it".
   const esLine = rv.qual && rv.qual.es ? (() => {
@@ -1078,7 +1080,14 @@ function ResultPanel({ rv, onToggle }) {
         <div style={{ padding: "22px 24px", borderRight: narrow ? "none" : "1px solid #d8dce2", borderBottom: narrow ? "1px solid #d8dce2" : "none" }}>
           <div style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: MUTE, fontWeight: 600 }}>{rv.rankLabel}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 8, flexWrap: "wrap" }}>
-            {rv.unranked && rv.outsideList ? (
+            {rv.stillUnranked ? (
+              <>
+                <span style={{ fontSize: narrow ? 22 : 26, fontWeight: 800, color: "#9aa1ac", letterSpacing: "-0.01em" }}>UNRANKED</span>
+                <span style={{ fontSize: narrow ? 22 : 28, color: ACCENT }}>→</span>
+                <span style={{ fontSize: narrow ? 26 : 34, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.02em" }}>Still unranked</span>
+                <span style={{ marginLeft: 6, alignSelf: "center", fontSize: 12.5, fontWeight: 700, padding: "4px 11px", borderRadius: 20, background: "#eceef2", color: "#6b7480", whiteSpace: "nowrap" }}>set not complete</span>
+              </>
+            ) : rv.unranked && rv.outsideList ? (
               <>
                 <span style={{ fontSize: narrow ? 22 : 26, fontWeight: 800, color: "#9aa1ac", letterSpacing: "-0.01em" }}>UNRANKED</span>
                 <span style={{ fontSize: narrow ? 22 : 28, color: ACCENT }}>→</span>
@@ -1106,10 +1115,12 @@ function ResultPanel({ rv, onToggle }) {
           <div>
             <div style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: MUTE, fontWeight: 600 }}>Ranking score</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4, fontFamily: MONO, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 18, color: "#9aa1ac" }}>{Math.round(rv.oldScore)}</span>
+              <span style={{ fontSize: 18, color: "#9aa1ac" }}>{rv.oldScore == null ? "—" : Math.round(rv.oldScore)}</span>
               <span style={{ color: ACCENT }}>→</span>
-              <span style={{ fontSize: 28, fontWeight: 600 }}>{rv.newScore}</span>
-              <span style={{ fontSize: 13, fontWeight: 700, padding: "2px 8px", borderRadius: 20, background: scoreB.bg, color: scoreB.fg }}>{(rv.scoreDelta > 0 ? "+" : "") + rv.scoreDelta}</span>
+              <span style={{ fontSize: 28, fontWeight: 600 }}>{rv.newScore == null ? "—" : rv.newScore}</span>
+              {rv.oldScore != null && rv.newScore != null && (
+                <span style={{ fontSize: 13, fontWeight: 700, padding: "2px 8px", borderRadius: 20, background: scoreB.bg, color: scoreB.fg }}>{(rv.scoreDelta > 0 ? "+" : "") + rv.scoreDelta}</span>
+              )}
             </div>
           </div>
           <div style={{ borderTop: "1px solid #d8dce2", paddingTop: 14 }}>
@@ -1150,6 +1161,8 @@ function ResultPanel({ rv, onToggle }) {
           <div style={{ padding: "12px 24px", borderTop: "1px solid #d8dce2", background: "#eef2f7", fontSize: 12.5, color: "#2f4a6b", lineHeight: 1.55 }}>
             <b>Not currently ranked</b> for this event. A ranking score averages the best {bestN} results from the past {rv.windowMonths} months — {rv.name} has <b>{ps.counting_now}</b>
             {shortNow > 0 ? <>, so <b>{shortNow} more {shortNow === 1 ? "result is" : "results are"} needed</b> for a full set</> : ", a full set"}; this race would make {ps.counting_with_new}.
+            {ps.main_event_short > 0 ? <> At least <b>{ps.main_event_short} more must be in the {rv.hypoEvent && rv.hypoEvent.is_main ? "same event" : "main event"}</b> (similar events can only fill the other slots).</> : ""}
+            {ps.valid_with_new === false ? " World Athletics gives no ranking score until the set is complete, so this race alone doesn't make them ranked." : ""}
             {ps.best_rank ? ` Career-best rank #${ps.best_rank}${ps.best_rank_weeks ? ` (${ps.best_rank_weeks} weeks spent at it)` : ""}.` : ""}
             {ps.required_time ? ` To reach the ${ps.target_label} (${Math.round(ps.target_score)}), it would take about ${ps.required_time}.` : ""}
             {ps.incomplete_window ? " (Window data may be incomplete — couldn't reach the full results feed.)" : ""}
