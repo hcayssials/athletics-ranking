@@ -16,6 +16,20 @@ def test_parse_time():
     assert parse_time(210.11) == 210.11
 
 
+def test_parse_time_accepts_a_decimal_comma_and_hours():
+    assert parse_time("3:31,50") == 211.5
+    assert parse_time(" 13:05.4 ") == 785.4
+    assert parse_time("1:02:03.50") == 3723.5
+
+
+@pytest.mark.parametrize("bad", ["3:3150", "1:89.00", "3:29.50abc", "3:29.50.1", "3:30.0105",
+                                 "-3:29.11", "nan", "inf", "1_0", "", "3:29.5h"])
+def test_parse_time_rejects_malformed_marks(bad):
+    # These used to be truncated or mis-read (3:31,50 -> 3:31.00; 3:3150 -> 55 minutes).
+    with pytest.raises(ValueError):
+        parse_time(bad)
+
+
 @pytest.mark.parametrize("time,expected", [
     ("3:30.11", 1243),   # live anchor: Yared Nuguse, Stockholm 2026
     ("3:30.35", 1240),   # live anchor: Nuguse, Rabat 2026
@@ -30,7 +44,7 @@ def test_result_score_monotonic_and_bounds():
     assert result_score("1500m_men", "3:29.00") >= result_score("1500m_men", "3:35.00")
     # Faster than the fastest tabulated mark caps at the max; absurdly slow -> 0.
     assert result_score("1500m_men", "3:00.00") == result_score("1500m_men", "3:19.44")
-    assert result_score("1500m_men", "9:99.99") == 0
+    assert result_score("1500m_men", "9:59.99") == 0
 
 
 @pytest.mark.parametrize("cat,place,expected", [

@@ -21,21 +21,25 @@ function bisectLeft(arr, x) {
   return lo;
 }
 
+// A race time: [h:]m:ss or plain seconds, at most two decimals; a decimal comma is
+// accepted. Anything else is rejected (never parseFloat-truncated) — scoring.parse_time.
+const TIME_RE = /^(\d+)(?::(\d{2}))?(?::(\d{2}))?(?:\.(\d{1,2}))?$/;
+
 export function parseTime(value) {
   if (typeof value === "number") return value;
-  const s = String(value).trim();
-  if (!s.includes(":")) {
-    const v = parseFloat(s);
-    if (Number.isNaN(v)) throw new Error(`could not convert string to float: '${s}'`);
-    return v;
+  let s = String(value).trim();
+  if ((s.match(/,/g) || []).length === 1 && !s.includes(".")) s = s.replace(",", ".");
+  const m = TIME_RE.exec(s);
+  if (!m) throw new Error(`Not a race time: '${value}'. Use m:ss.xx, e.g. 3:29.50.`);
+  const [, first, mid, last, frac] = m;
+  const parts = last !== undefined ? [+first, +mid, +last]
+    : mid !== undefined ? [+first, +mid] : [+first];
+  if (parts.slice(1).some((p) => p >= 60)) {
+    throw new Error(`Not a race time: '${value}' (minutes and seconds must be under 60).`);
   }
-  let seconds = 0;
-  for (const p of s.split(":")) {
-    const v = parseFloat(p);
-    if (Number.isNaN(v)) throw new Error(`could not convert string to float: '${p}'`);
-    seconds = seconds * 60 + v;
-  }
-  return pyRound(seconds, 3);
+  let whole = 0;
+  for (const p of parts) whole = whole * 60 + p;
+  return (whole * 100 + +(frac || "0").padEnd(2, "0")) / 100;
 }
 
 // A time scores the points of the fastest tabulated threshold it still meets:

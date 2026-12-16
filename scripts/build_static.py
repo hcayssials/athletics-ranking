@@ -224,6 +224,12 @@ def build_vectors() -> None:
                                      "athlete": ath["name"], "place": 1, "category": "GW"})
                     add("required", {"event": event, "championship": champ,
                                      "athlete": ath["name"], "place": 3, "category": "B"})
+                    # Typed-time edge cases: a decimal comma is read as a decimal point;
+                    # typos must be refused (identical error text in both engines).
+                    for bad in (t.replace(".", ","), t.replace(".", ""), "1:89.00", t + "x"):
+                        add("whatif", {"event": event, "championship": champ,
+                                       "athlete": ath["name"], "time": bad,
+                                       "as_of": as_of.isoformat()})
                     # Entry-standard route (Beijing): exactly on the standard, a hair off it,
                     # a category too low to count, and an indoor mark that never counts.
                     std = feed.event_qualification(champ, event).get("entry_standard")

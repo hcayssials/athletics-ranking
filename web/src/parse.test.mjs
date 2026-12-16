@@ -4,8 +4,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mainCode, parseQuery, bestPerf, matchAthlete, parseTime, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
+import { mainCode, parseQuery, bestPerf, matchAthlete, parseTime, parseTimeStrict, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
 import { findAthlete } from "./engine/whatif.js";
+import { parseTime as engineParseTime } from "./engine/scoring.js";
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data");
 const readJson = (p) => JSON.parse(readFileSync(join(DATA, p), "utf-8"));
@@ -25,6 +26,20 @@ eq(mainCode("3000mSC_women"), "3000SC", "mainCode steeple");
 eq(parseTime("3:29.50"), 209.5, "parseTime 1500");
 eq(parseTime("13:05.00"), 785, "parseTime 5000");
 eq(parseTime("27:30.10"), 1650.1, "parseTime 10000");
+
+// --- strict form check + engine parser: typos are refused, not mis-scored ---
+eq(parseTimeStrict("3:31,50"), 211.5, "strict comma decimal");
+eq(parseTimeStrict(" 3:29.5 "), 209.5, "strict trims");
+for (const bad of ["3:3150", "3:31:50", "1:89.00", "3:29.50abc", "3:30.005", "", "abc"])
+  eq(parseTimeStrict(bad), null, `strict rejects ${bad}`);
+eq(parseTime("if he ran 3:3150"), null, "free text: no time read out of a typo");
+eq(parseTime("a 3:31,50 run"), 211.5, "free text comma decimal");
+eq(engineParseTime("3:31,50"), 211.5, "engine comma decimal");
+for (const bad of ["3:3150", "1:89.00", "3:29.50abc", "3:30.0105", "nan", "1_0", "0x10"]) {
+  let threw = false;
+  try { engineParseTime(bad); } catch { threw = true; }
+  eq(threw, true, `engine rejects ${bad}`);
+}
 
 // --- parseQuery ---
 eq(parseQuery("What if Wightman wins a Diamond League final in 3:27.8?", "1500m_men"),

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { getMeta, getRankings, getAthlete, searchAthletes, runWhatIf, getRequired } from "./api.js";
-import { parseTime, surnameOf, bestPerf, matchAthlete, parseQuery, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
+import { parseTimeStrict, surnameOf, bestPerf, matchAthlete, parseQuery, extractSlug, deriveName, looksLikeProfile, extractName } from "./parse.js";
 import { INK, SURFACE, BG, ACCENT, MUTE, MONO } from "./theme.js";
 import { track, analyticsOn } from "./analytics.js";
 
@@ -328,7 +328,7 @@ export default function App() {
       name = deriveName(profile) || profile;
     }
     if (!name) { setError("Enter an athlete — a name from the list, or a World Athletics link."); setResult(null); return; }
-    if (!parseTime(f.time)) { setError("Enter a time like 3:29.00."); setResult(null); return; }
+    if (!parseTimeStrict(f.time)) { setError("Enter a time like 3:29.00 (minutes:seconds, up to two decimals)."); setResult(null); return; }
     setBusy(true); setError(""); setCandidates(null);
     try {
       const champQual = !!((meta.championships.find((x) => x.key === champ) || {}).has_qualification);

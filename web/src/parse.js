@@ -3,10 +3,20 @@
 
 export const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+// Find a race time (m:ss, m:ss.xx or m:ss,xx) inside free text, e.g. "if Kerr ran 3:29.5".
+// Bounded on both sides, so "3:3150" or "3:31:50" is not read as a shorter time.
 export function parseTime(t) {
-  const m = String(t).match(/(\d{1,2}):(\d{2})(?:\.(\d{1,2}))?/);
+  const m = String(t).match(/(?<![\d:.,])(\d{1,2}):([0-5]\d)(?:[.,](\d{1,2}))?(?![\d:]|[.,]\d)/);
   if (!m) return null;
   return +m[1] * 60 + +m[2] + (m[3] ? +("0." + m[3]) : 0);
+}
+
+// The console's time field must be a time and nothing else: m:ss with up to two decimals
+// (dot or comma). Returns seconds, or null for anything the engine would mis-read.
+export function parseTimeStrict(t) {
+  const s = String(t ?? "").trim();
+  if (!/^\d{1,2}:[0-5]\d(?:[.,]\d{1,2})?$/.test(s)) return null;
+  return parseTime(s);
 }
 
 export function fmtTime(sec) {

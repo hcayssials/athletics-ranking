@@ -16,19 +16,37 @@ from datetime import date
 from .config import load_decay, load_event, load_placing_scores, load_result_table
 
 
+# A race time: [h:]m:ss or plain seconds, with at most two decimals (WA times are in
+# hundredths). A decimal comma is accepted. Anything else (typos such as '3:3150' or
+# '1:89.00', trailing junk, 'nan') is rejected rather than silently mis-scored.
+_TIME_RE = re.compile(r"^(\d+)(?::(\d{2}))?(?::(\d{2}))?(?:\.(\d{1,2}))?$")
+
+
 def parse_time(value: str | float) -> float:
-    """Parse a race time to seconds. Accepts '3:30.11', '3:30', '210.11', or seconds."""
+    """Parse a race time to seconds. Accepts '3:30.11', '3:30,11', '3:30', '210.11',
+    '1:02:03.5', or a number of seconds. Raises ValueError on anything else."""
     if isinstance(value, (int, float)):
         return float(value)
     s = str(value).strip()
-    if ":" not in s:
-        return float(s)
-    parts = s.split(":")
-    parts = [float(p) for p in parts]
-    seconds = 0.0
+    if s.count(",") == 1 and "." not in s:
+        s = s.replace(",", ".")
+    m = _TIME_RE.match(s)
+    if not m:
+        raise ValueError(f"Not a race time: '{value}'. Use m:ss.xx, e.g. 3:29.50.")
+    first, mid, last, frac = m.groups()
+    if last is not None:            # h:mm:ss
+        parts = [int(first), int(mid), int(last)]
+    elif mid is not None:           # m:ss
+        parts = [int(first), int(mid)]
+    else:                           # plain seconds
+        parts = [int(first)]
+    if any(p >= 60 for p in parts[1:]):
+        raise ValueError(f"Not a race time: '{value}' (minutes and seconds must be under 60).")
+    whole = 0
     for p in parts:
-        seconds = seconds * 60 + p
-    return round(seconds, 3)
+        whole = whole * 60 + p
+    hundredths = whole * 100 + int((frac or "0").ljust(2, "0"))
+    return hundredths / 100
 
 
 def result_score(event: str, time: str | float, result_table: str | None = None) -> int:
